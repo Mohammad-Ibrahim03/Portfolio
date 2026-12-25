@@ -3,35 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="icon" type="image/x-icon" href="img/favicon-16x16.png" />
+    <link rel="icon" type="image/svg+xml" href="img/mi-dark.svg" />
     <title>Mohammad Ibrahim Portfolio</title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
-      integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
-      crossorigin="anonymous"
-    />
+    <script>
+      try { document.documentElement.dataset.theme = localStorage.getItem('portfolioTheme') || 'dark'; } catch {}
+    </script>
+    <script src="portfolio.js" defer></script>
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
     <header id="header" class="col-md-12">
       <nav class="col-md-6">
         <div id="logo-div">
-          <a href="#">
-            <span>
-              <img src="img/logo-Copy.png" alt="Mohammad Ibrahim Logo" />
-              M.Ibrahim
-            </span>
+          <a class="brand" href="#hero-section">
+            <img class="mark-dark" src="img/mi-dark.svg" alt="" width="150" height="100">
+            <img class="mark-light" src="img/mi-light.svg" alt="" width="150" height="100">
+            <span>Mohammad <strong>Ibrahim</strong></span>
           </a>
         </div>
         <div id="menu-div">
@@ -46,11 +33,7 @@
             <span class="btn">Contact Me</span>
           </a>
         </div>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <div class="call-div">
-            <a href="#contact" class="btn header-btn">Contact Me</a>
-          </div>
-        </div>
+        <button id="theme" aria-label="Switch to light mode">☀</button>
       </nav>
     </header>
     <main>
@@ -62,7 +45,7 @@
           </div>
           <h1 id="my-name">Mohammad Haitham Ibrahim</h1>
           <h2>Full-Stack Web Developer & Software Engineer</h2>
-          <h3>I build software with purpose, structure, and clarity.</h3>
+          
           <p>
             Computer Science graduate (2025) and Orange Coding Academy full-stack trainee. I have built team web projects with Laravel, React, MariaDB and REST APIs. I am currently learning Java Spring Boot to deepen my backend skills.
           </p>
@@ -72,7 +55,7 @@
             </a>
             <a href="#contact">
               <span class="btn light-btn">
-                <i class="fa fa-play-circle"></i> Contact Me
+                 Contact Me
               </span>
             </a>
             <a href="pdf/My_CV.pdf" download="Mohammad_Ibrahim_CV.pdf" class="download-btn">
@@ -85,26 +68,24 @@
               </span>
             </a>
           </div>
-          <div class="metrics-banner">
-            <div class="metrics-grid">
-              <div class="metric-item">
-                <span class="metric-number">2025</span>
-                <span class="metric-label">CS GRADUATE</span>
-              </div>
-              <div class="metric-item">
-                <span class="metric-number">OCA</span>
-                <span class="metric-label">FULL-STACK TRAINING</span>
-              </div>
-              <div class="metric-item">
-                <span class="metric-number">JAVA</span>
-                <span class="metric-label">SPRING BOOT · LEARNING</span>
-              </div>
-            </div>
-          </div>
-        </article>
+          </article>
         <article id="my-img">
           <div class="img-card">
-            <img src="img/me.jpg" alt="Mohammad Ibrahim" />
+            <svg viewBox="0 205 1588 1913" role="img" aria-label="Mohammad Ibrahim">
+              <defs>
+                <clipPath id="portrait-outline">
+                  <path d="M40 2118 L118 1670 Q128 1598 151 1534 Q145 1490 165 1450 C180 1360 197 1354 230 1353 L350 1312 C415 1287 484 1237 551 1213 Q614 1187 636 1091 L634 1048 Q580 978 569 922 Q538 923 539 893 L534 824 Q501 736 525 720 L528 680 Q503 640 505 606 Q488 559 501 510 Q499 415 520 400 Q528 373 538 362 C544 332 569 345 580 311 Q582 302 610 293 Q677 251 716 257 L814 234 Q860 235 895 248 Q972 250 993 304 Q1032 310 1042 363 L1055 406 Q1077 431 1066 471 Q1090 531 1083 588 L1078 654 L1081 711 Q1091 722 1078 786 L1074 892 Q1071 904 1045 908 Q1040 951 1015 1004 L1017 1044 L1041 1085 C1075 1105 1082 1154 1180 1192 L1395 1274 C1437 1286 1502 1301 1540 1316 Q1572 1313 1588 1375 V2118 Z"/>
+                </clipPath>
+                <mask id="portrait-edge" maskUnits="userSpaceOnUse" x="0" y="0" width="1588" height="2118">
+                  <rect width="1588" height="1700" fill="white"/>
+                  <path fill="white" id="pixels"/>
+                </mask>
+              </defs>
+              <g mask="url(#portrait-edge)" clip-path="url(#portrait-outline)" style="isolation:isolate">
+                <image href="img/me.jpg" width="1588" height="2118"/>
+                <image class="portrait-color" href="img/portrait-color.jpg" width="1588" height="2118"/>
+              </g>
+            </svg>
           </div>
         </article>
       </section>
@@ -114,7 +95,7 @@
           <div class="section-header">
             <span class="sub-title">SERVICES</span>
             <h2 class="main-title">
-              Software <br />
+              Software
               Development
             </h2>
             <p class="section-description">
@@ -133,7 +114,7 @@
                     I worked on Nabat’s responsive landing, login and registration interfaces, using HTML, CSS and JavaScript within our web project.
                   </p>
                   <a href="#contact" class="btn light-btn"
-                    ><i class="fa fa-play-circle"></i> View Service</a
+                    > Discuss this service →</a
                   >
                 </div>
                 <div class="services-preview">
@@ -151,7 +132,7 @@
                     For Ramza I helped implement the admin REST API using Laravel and MariaDB, and documented request flows and endpoints in Postman.
                   </p>
                   <a href="#contact" class="btn light-btn"
-                    ><i class="fa fa-play-circle"></i> View Service</a
+                    > Discuss this service →</a
                   >
                 </div>
                 <div class="services-preview">
@@ -169,7 +150,7 @@
                     My training projects connect user interfaces with backend logic and relational databases. Ramza, ServiceHub and LanceHub are examples of team full-stack development.
                   </p>
                   <a href="#contact" class="btn light-btn"
-                    ><i class="fa fa-play-circle"></i> View Service</a
+                    > Discuss this service →</a
                   >
                 </div>
                 <div class="services-preview">
@@ -187,7 +168,7 @@
                     On team projects including Evolvia and Ramza, I helped clarify requirements, plan data relationships, coordinate tasks and refine implementation through review.
                   </p>
                   <a href="#contact" class="btn light-btn">
-                    <i class="fa fa-play-circle"></i>View Service</a
+                    Discuss this service →</a
                   >
                 </div>
                 <div class="services-preview">
@@ -213,7 +194,7 @@
             </p>
           </div>
 
-          <div class="project-evidence-grid">
+          <div class="project-evidence-grid" role="region" aria-roledescription="carousel" aria-label="Projects, use left and right arrows" tabindex="0">
             <article class="project-evidence-card project-featured" id="ramza-project">
               <div class="project-visual">
                 <a href="img/projects/ramza-admin.jpg" target="_blank" rel="noopener noreferrer">
@@ -235,10 +216,11 @@
               </div>
             </article>
             <article class="project-evidence-card">
-              <a class="project-visual" href="img/projects/nabat-landing.png" target="_blank" rel="noopener noreferrer">
+              <div class="project-visual"><a class="project-visual" href="img/projects/nabat-landing.png" target="_blank" rel="noopener noreferrer">
                 <img src="img/projects/nabat-landing.png" alt="Nabat Botanical landing page rendered from the project" loading="lazy" />
               </a>
-              <p class="project-caption">Actual landing-page prototype</p>
+              <p class="project-caption">Actual landing-page prototype</p></div>
+              <div class="project-details">
               <span class="project-eyebrow">TEAM E-COMMERCE PROJECT · FRONTEND / MVC</span>
               <h3>Nabat — Plant E-commerce</h3>
               <p class="project-stack">HTML · CSS · JavaScript · PHP MVC</p>
@@ -248,12 +230,14 @@
                 <a class="project-link" href="https://github.com/Mohammad-Ibrahim03/Nabat-MVC" target="_blank" rel="noopener noreferrer">Source code ↗</a>
                 <a class="project-link" href="img/projects/nabat-landing.png" target="_blank" rel="noopener noreferrer">Screenshot ↗</a>
               </div>
+            </div>
             </article>
             <article class="project-evidence-card">
-              <a class="project-visual" href="img/projects/evolvia-landing.png" target="_blank" rel="noopener noreferrer">
+              <div class="project-visual"><a class="project-visual" href="img/projects/evolvia-landing.png" target="_blank" rel="noopener noreferrer">
                 <img src="img/projects/evolvia-landing.png" alt="Evolvia teacher workspace landing page rendered from the project" loading="lazy" />
               </a>
-              <p class="project-caption">Actual landing page</p>
+              <p class="project-caption">Actual landing page</p></div>
+              <div class="project-details">
               <span class="project-eyebrow">TEAM PROJECT · PRODUCT OWNER / SYSTEM ANALYSIS</span>
               <h3>Evolvia — Teacher Workspace</h3>
               <p class="project-stack">HTML · CSS · JavaScript · LocalStorage</p>
@@ -263,12 +247,14 @@
                 <a class="project-link" href="https://github.com/remamahmoud66/team5" target="_blank" rel="noopener noreferrer">Team repository ↗</a>
                 <a class="project-link" href="img/projects/evolvia-landing.png" target="_blank" rel="noopener noreferrer">Screenshot ↗</a>
               </div>
+            </div>
             </article>
             <article class="project-evidence-card">
-              <a class="project-visual" href="img/projects/servicehub-home.png" target="_blank" rel="noopener noreferrer">
+              <div class="project-visual"><a class="project-visual" href="img/projects/servicehub-home.png" target="_blank" rel="noopener noreferrer">
                 <img src="img/projects/servicehub-home.png" alt="ServiceHub Arabic home maintenance landing page rendered from Laravel" loading="lazy" />
               </a>
-              <p class="project-caption">Actual ServiceHub landing page · isolated demo data</p>
+              <p class="project-caption">Actual ServiceHub landing page · isolated demo data</p></div>
+              <div class="project-details">
               <span class="project-eyebrow">TEAM PROJECT · FULL-STACK</span>
               <h3>ServiceHub — Home Maintenance</h3>
               <p class="project-stack">Laravel · PHP · SQL · Web Application</p>
@@ -278,12 +264,14 @@
                 <a class="project-link" href="https://github.com/Leen-Alkhateeb/ServiceHub" target="_blank" rel="noopener noreferrer">Team repository ↗</a>
                 <a class="project-link" href="img/projects/servicehub-login.png" target="_blank" rel="noopener noreferrer">Login screenshot ↗</a>
               </div>
+            </div>
             </article>
             <article class="project-evidence-card">
-              <a class="project-visual" href="img/projects/lancehub-home.png" target="_blank" rel="noopener noreferrer">
+              <div class="project-visual"><a class="project-visual" href="img/projects/lancehub-home.png" target="_blank" rel="noopener noreferrer">
                 <img src="img/projects/lancehub-home.png" alt="Actual LanceHub landing page with its animated course gallery and student illustration in dark mode" loading="lazy" />
               </a>
-              <p class="project-caption">Actual team landing page · synthetic test data</p>
+              <p class="project-caption">Actual team landing page · synthetic test data</p></div>
+              <div class="project-details">
               <span class="project-eyebrow">TEAM PROJECT · WEB DEVELOPMENT</span>
               <h3>LanceHub — Freelance Academy</h3>
               <p class="project-stack">React · Laravel · Vite · SQL</p>
@@ -295,7 +283,17 @@
                 <a class="project-link" href="img/projects/lancehub-courses.png" target="_blank" rel="noopener noreferrer">My admin courses work ↗</a>
                 <a class="project-link" href="img/projects/lancehub-enrollments.png" target="_blank" rel="noopener noreferrer">My enrollment work ↗</a>
               </div>
+            </div>
             </article>
+          </div>
+          <div class="controls" hidden>
+            <button aria-label="Previous project"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M11 4 3 12l8 8 1.5-1.5L7 13h14v-2H7l5.5-5.5Z"/></svg></button>
+            <button id="rotation">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 3v18l15-9z"/></svg>
+            </button>
+            <button aria-label="Next project"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13 4l8 8-8 8-1.5-1.5L17 13H3v-2h14l-5.5-5.5Z"/></svg></button>
+            <output aria-live="off"></output>
           </div>
           <p class="project-gallery-note">Screenshots are from the actual project interfaces, using demonstration or non-personal content. Code links distinguish team work from my individual contributions.</p>
         </div>
@@ -305,7 +303,7 @@
           <!-- Section Header -->
           <div class="process-header">
             <span class="sub-title">PROCESS</span>
-            <h2 class="main-title">Clear Requirements.<br> Better Systems.</h2>
+            <h2 class="main-title">Clear Requirements. Better Systems.</h2>
             <p class="section-description">
               I work through a structured development process so requirements, architecture, implementation, and testing stay clear throughout the project.
             </p>
@@ -374,80 +372,41 @@
           </div>
         </div>
       </section>
-      <section id="contact" class="contact-section">
-        <div class="contact-container">
-          <div class="contact-grid">
-            <!-- Left Column: Heading & Social Links -->
-            <div class="contact-info">
-              <span class="sub-title">CONTACT ME</span>
-              <h2 class="main-title">LET’S BUILD SOMETHING</h2>
-              <p class="section-description">
-                Have a project idea, application concept, or development challenge? Share the details and I’ll review the requirements, scope, and technical direction.
-              </p>
-
-              <!-- Social Media Icon Links -->
-              <div class="social-links">
-<a
-  href="https://wa.me/962789788274"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="WhatsApp"
-  class="social-icon"
->
-  <svg
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="currentColor"
-  >
-    <path
-      d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"
-    />
-  </svg>
-</a>
-              </div>
-            </div>
-
-            <div class="contact-form-card contact-evidence">
-              <h3>Let's connect</h3>
-              <p>Open to junior software development, backend and full-stack opportunities.</p>
-              <div class="project-links">
-                <a class="project-link" href="https://www.linkedin.com/in/mohammad-ibrahim03/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-                <a class="project-link" href="https://github.com/Mohammad-Ibrahim03" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                <a class="project-link" href="https://wa.me/962789788274" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
-                <a class="project-link" href="pdf/My_CV.pdf" download="Mohammad_Ibrahim_CV.pdf">Download CV</a>
-              </div>
-            </div>
+      <section id="contact" class="contact-section" aria-labelledby="contact-title">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <span class="sub-title">CONTACT ME</span>
+            <h2 id="contact-title">Let’s work <span>together.</span></h2>
+            <p>I’m looking for junior roles in backend and full-stack development. Have an opening or a project in mind?</p>
+            <a class="social-icon" href="mailto:Mohamadhaytha2003@gmail.com">
+              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2z M2 6l10 8L22 6"/></svg> Email me
+            </a>
+          </div>
+          <div class="contact-options">
+            <a class="contact-link" href="https://www.linkedin.com/in/mohammad-ibrahim03/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4v12H3z M5 3a2 2 0 1 0 0 4 2 2 0 1 0 0-4 M11 21V9h4v2c3-4 7-2 7 3v7h-4v-7c0-3-3-3-3 0v7z"/></svg><span>LinkedIn</span><span aria-hidden="true">↗</span></a>
+            <a class="contact-link" href="https://github.com/Mohammad-Ibrahim03" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg><span>GitHub</span><span aria-hidden="true">↗</span></a>
+            <a class="contact-link" href="https://wa.me/962789788274" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a10 10 0 1 1 4 4l-6 1z M8 7l2 3-1 1q1 3 4 4l1-1 3 2q-1 4-7-1T8 7"/></svg><span>WhatsApp</span><span aria-hidden="true">↗</span></a>
+            <a class="contact-link" href="pdf/My_CV.pdf" download="Mohammad_Ibrahim_CV.pdf"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6"/></svg><span>Download CV</span><span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </section>
     </main>
     <footer>
-      <section>
-        <div>
-          <img src="img/logo.png" alt="" />
-          <span>
-            <a href="#">
-            Mohammad Ibrahim</span>
-          </a>
-          <h3>Full-Stack Web Developer & Software Engineer</h3>
-        </div>
-        <div>
-          <ul>
-            <li><a  href="https://wa.me/962789788274" target="_blank">WhatsApp</a></li>
-          </ul>
-        </div>
-      </section>
-      <section id="second-section-footer">
-        <p class="copyright">© 2026 Mohammad Ibrahim, All rights reserved.</p>
-      </section>
-      <section id="third-section-footer">
-        <ul>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#process">Process</a></li>
-        </ul>
-      </section>
+      <a class="brand footer-brand" href="#hero-section">
+        <img class="mark-dark" src="img/mi-dark.svg" alt="" width="150" height="100">
+            <img class="mark-light" src="img/mi-light.svg" alt="" width="150" height="100">
+        <span>Mohammad <strong>Ibrahim</strong><small>Full-Stack Developer &amp; Software Engineer</small></span>
+      </a>
+      <ul aria-label="Footer links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="back-top" href="#hero-section" aria-label="Back to top" title="Back to top">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+      </a>
+      <small class="copyright">© 2026 Mohammad Ibrahim. All rights reserved.</small>
     </footer>
   </body>
 </html>
