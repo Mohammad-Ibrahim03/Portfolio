@@ -59,17 +59,13 @@ I have a strong foundation in frontend development and experience working across
 
 ## Featured Projects
 
-* **Ramza** — team marketplace project (Laravel, MariaDB, REST APIs). Helped build and document the admin REST API. [Source code](https://github.com/Mohammad-Ibrahim03/Ramza) · [Postman API guide](https://github.com/Mohammad-Ibrahim03/Ramza/blob/main/POSTMAN-COMMERCE-GUIDE.md).
-* **ServiceHub** — team home-maintenance booking web application. Worked on the project covering customer bookings, technician availability, and administrative review. [Team repository](https://github.com/Leen-Alkhateeb/ServiceHub).
+* **Ramza** — team creative marketplace (Laravel, MariaDB). Project lead; helped build and document the admin REST API. [Source](https://github.com/Mohammad-Ibrahim03/Ramza) · [Postman guide](https://github.com/Mohammad-Ibrahim03/Ramza/blob/main/POSTMAN-COMMERCE-GUIDE.md) · [Admin demo screenshot](img/projects/ramza-admin.jpg).
+* **Nabat** — team botanical e-commerce project. Contributed the landing, login, and registration interfaces. [Source](https://github.com/Mohammad-Ibrahim03/Nabat-MVC) · [Landing prototype screenshot](img/projects/nabat-landing.png).
+* **Evolvia** — team educational management frontend using HTML, CSS, JS and LocalStorage. Helped define scope and data relationships, and contributed frontend changes. [Team source](https://github.com/remamahmoud66/team5) · [Landing screenshot](img/projects/evolvia-landing.png).
+* **ServiceHub** — team Laravel home-maintenance booking project (customer bookings, technician availability, and admin review). [Team repository](https://github.com/Leen-Alkhateeb/ServiceHub) · [Landing screenshot (isolated demo)](img/projects/servicehub-home.png) · [Login screenshot](img/projects/servicehub-login.png).
+* **LanceHub** — team Laravel/React learning platform; contributed admin course and enrollment interfaces in my own development branch. [Team repository](https://github.com/salahqr/freelance-llms-) · [Landing screenshot](img/projects/lancehub-home.png) · [Student course catalog screenshot](img/projects/lancehub-catalog.png) · [Admin courses contribution](img/projects/lancehub-courses.png) · [Admin enrollment contribution](img/projects/lancehub-enrollments.png). The landing page and catalog are team project interfaces; my individual contribution concerns the admin pages. Screenshots show the real React interface using synthetic test fixtures, not production records.
 
-
-This portfolio includes selected projects that demonstrate my experience with:
-
-* Building structured frontend interfaces
-* Developing full-stack web applications
-* Connecting frontend applications with backend services
-* Working with databases and APIs
-* Applying software engineering principles to real-world problems
+Project screenshots show the actual application interfaces with demonstration or non-personal content. Team links do not imply sole authorship or production customer use.
 
 ## Development Approach
 

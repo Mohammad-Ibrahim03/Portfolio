@@ -1529,3 +1529,46 @@ footer section p {
 @media (max-width: 800px) {
   .project-evidence-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Real project evidence, responsive and consistent with the existing dark theme. */
+.project-featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px; }
+.project-details { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.project-visual { display: block; min-width: 0; overflow: hidden; border-radius: 12px; background: #14142a; }
+.project-visual img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: contain; }
+.project-featured .project-visual img { aspect-ratio: 1/1; object-fit: contain; }
+.project-caption { font-size: .78rem; color: #b4b7cd; padding: 6px 8px; margin: 0; }
+.project-gallery-note { color: #b4b7cd; font-size: .9rem; margin: -16px 0 0; text-align: center; }
+.project-source-card { border-top: 2px solid #8786d7; }
+.skills-evidence-grid { display: grid; gap: 18px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.skills-evidence-grid .review-card { width: auto; min-width: 0; }
+.skills-evidence-grid h3 { font-size: 1rem; margin: 0 0 12px; line-height: 1.4; }
+.contact-evidence { display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.contact-evidence h3 { color: #fff; }
+.contact-evidence p { color: #b4b7cd; }
+#my-info-card .metrics-banner { margin-top: 20px; }
+#my-info-card .metric-number { font-size: clamp(1.2rem, 3vw, 2rem); }
+#my-info-card .metric-label { font-size: .68rem; line-height: 1.4; }
+@media (max-width: 900px) {
+  .skills-evidence-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 800px) {
+  .project-featured { grid-template-columns: minmax(0, 1fr); }
+  .project-featured .project-visual img { aspect-ratio: 16/12; }
+}
+@media (max-width: 540px) {
+  .skills-evidence-grid { grid-template-columns: minmax(0, 1fr); }
+  .project-evidence-card { padding: 16px; }
+}
+
+@media (max-width: 540px) {
+  .projects-section { padding: 48px 12px; }
+  .projects-header { margin: 0 0 28px; }
+  .projects-header .main-title { font-size: clamp(1.65rem, 7vw, 2.15rem); line-height: 1.15; }
+  .projects-header .section-description { font-size: .9rem; }
+  .project-evidence-grid { width: 100%; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+  .project-evidence-card, .project-details, .project-links { max-width: 100%; }
+  .project-eyebrow, .project-stack, .project-details p { overflow-wrap: anywhere; }
+  .project-evidence-card h3 { font-size: 1.3rem; overflow-wrap: anywhere; }
+  .project-link { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .project-gallery-note { margin-top: 0; line-height: 1.6; }
+}
