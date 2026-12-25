@@ -1,8 +1,3 @@
-# Protofolio
-<<<<<<< HEAD
-
-=======
->>>>>>> d7738d3a67d6e10e5e1eec397b89c3809ae78ad5
 # Mohammad Ibrahim — Portfolio
 
 A personal portfolio website showcasing my work, skills, development approach, and selected projects as a **Full-Stack Web Developer & Software Engineer**.
@@ -64,6 +59,10 @@ I have a strong foundation in frontend development and experience working across
 
 ## Featured Projects
 
+* **Ramza** — team marketplace project (Laravel, MariaDB, REST APIs). Helped build and document the admin REST API. [Source code](https://github.com/Mohammad-Ibrahim03/Ramza) · [Postman API guide](https://github.com/Mohammad-Ibrahim03/Ramza/blob/main/POSTMAN-COMMERCE-GUIDE.md).
+* **ServiceHub** — team home-maintenance booking web application. Worked on the project covering customer bookings, technician availability, and administrative review. [Team repository](https://github.com/Leen-Alkhateeb/ServiceHub).
+
+
 This portfolio includes selected projects that demonstrate my experience with:
 
 * Building structured frontend interfaces
@@ -118,8 +117,4 @@ If you'd like to discuss a project, collaboration, or development opportunity, f
 ---
 
 **Mohammad Ibrahim**
-<<<<<<< HEAD
 Full-Stack Web Developer & Software Engineer
-=======
-Full-Stack Web Developer & Software Engineer
->>>>>>> d7738d3a67d6e10e5e1eec397b89c3809ae78ad5
