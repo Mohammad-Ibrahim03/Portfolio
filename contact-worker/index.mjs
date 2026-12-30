@@ -21,7 +21,7 @@ async function transform(secret,body,decode=false){
   return btoa(String.fromCharCode(...iv,...new Uint8Array(encrypted)));
 }
 export default {
- async fetch(req,env) {
+ async fetch(req,env,ctx) {
   const path = new URL(req.url).pathname;
   if (path === '/digest' && req.method === 'GET') {
     if (!env.DIGEST_KEY || req.headers.get('authorization') !== 'Bearer '+env.DIGEST_KEY) return reply(403);
@@ -56,6 +56,13 @@ export default {
     SELECT ?,?,? WHERE (SELECT count(*) FROM requests WHERE network=? AND created>unixepoch()-3600)<?
     AND NOT EXISTS(SELECT 1 FROM requests WHERE fingerprint=? AND created>unixepoch()-86400)`)
     .bind(await transform(env.HASH_KEY,JSON.stringify(fields)),network,fingerprint,network,2,fingerprint).run();
+  if(result.meta.changes && env.NOTIFY_URL){
+    ctx.waitUntil((async()=>{
+      const stamp=String(Date.now());
+      const mac=await digest(env.DIGEST_KEY,'notify:'+stamp);
+      await fetch(env.NOTIFY_URL,{method:'POST',body:stamp+'.'+mac,redirect:'manual'});
+    })());
+  }
   return result.meta.changes ? reply(201,{ok:true}) : reply(429);
  },
  async scheduled(event,env) {
