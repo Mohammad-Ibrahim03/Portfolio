@@ -313,22 +313,22 @@ details p{margin:0 0 20px;max-width:75ch}
  footer ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0 4px}
  footer li a{justify-content:center}
 }
-#contact-result{margin:auto;width:min(390px,calc(100% - 32px));padding:32px 26px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-align:center;border-radius:24px;box-shadow:0 24px 80px #03091855;font:inherit}
-#contact-result::backdrop{background:#030a1cb0;backdrop-filter:blur(5px)}
-#contact-result svg{display:block;width:68px;height:68px;margin:0 auto 22px;padding:15px;border-radius:50%;background:#dcfce7;color:#15803d;box-shadow:0 0 0 7px #22c55e18}
-#contact-result[data-state=later] svg{color:#a15308;background:#fff2ce;box-shadow:0 0 0 7px #fbbf241a}
+#contact-result{margin:auto;width:min(420px,calc(100% - 32px));padding:40px clamp(20px,6vw,32px) 32px;border:0;background:var(--panel);color:var(--ink);text-align:center;border-radius:20px;box-shadow:0 20px 52px #03091840;font:inherit;max-height:calc(100dvh - 32px);overflow:auto}
+#contact-result::backdrop{background:rgb(16 29 56 / 60%);backdrop-filter:blur(5px)}
+#contact-result svg{display:block;width:72px;height:72px;margin:0 auto 24px;padding:18px;border-radius:50%;background:var(--wash);color:var(--accent)}
+:root[data-theme=light] #contact-result svg{background:#e8effc;color:var(--blue)}
+#contact-result[data-state=later] svg{color:#a15308;background:#fff2ce}
 #contact-result[data-state=later] .sent,#contact-result[data-state=sent] .later{display:none}
-#contact-result h2{font-size:1.55rem;margin:0}
-#contact-result p{font-size:1rem;line-height:1.55;text-wrap:pretty}
-#contact-result button{width:100%;margin-top:22px}
+#contact-result h2{font-size:1.55rem;line-height:30px;letter-spacing:-.02em;margin:0}
+#contact-result p{font-size:1rem;line-height:1.6;max-width:320px;margin:10px auto 0;text-wrap:balance}
+#contact-result button{width:100%;margin-top:26px;min-height:48px}
 @media(prefers-reduced-motion:no-preference){
  #contact-result[open]{animation:notice-in .24s ease-out}
  #contact-result[open] .sent{stroke-dasharray:22;animation:notice-check .38s .12s ease-out backwards}
  @keyframes notice-in{from{opacity:0;transform:translateY(12px) scale(.97)}}
  @keyframes notice-check{from{stroke-dashoffset:22}}
 }
-#contact-result[data-state=sent] #result-whatsapp{display:none}
-#contact-result #result-whatsapp{margin-top:10px;background:#13764d;color:white}
-
-#contact-result .result-x{position:absolute;top:6px;right:6px;margin:0;width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);font:400 26px/1 Arial,sans-serif}
+#contact-result #result-whatsapp{margin-top:10px;background:var(--panel);color:var(--ink)}
+#contact-result button:focus:not(:focus-visible){outline:none}
+#contact-result .result-x{position:absolute;top:12px;right:14px;margin:0;width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);font:400 26px/1 Arial,sans-serif}
 #contact-result .result-x:hover{background:var(--wash);color:var(--ink)}

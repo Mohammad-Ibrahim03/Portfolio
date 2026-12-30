@@ -164,6 +164,10 @@ resultDialog.addEventListener('click', event => {
 });
 resultDialog.querySelector('#result-whatsapp').addEventListener('click', () => {
   resultDialog.close();
+  if (resultDialog.dataset.state === 'sent') {
+    window.open('https://wa.me/962789788274', '_blank', 'noopener,noreferrer');
+    return;
+  }
   brief.requestSubmit(brief.querySelector('[value="wa"]'));
 });
 function showContactResult(sent) {
