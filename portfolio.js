@@ -126,20 +126,57 @@ brief.addEventListener('submit', event => {
   if (event.submitter?.value === 'wa') {
     window.open('https://wa.me/962789788274?text=' + text, '_blank', 'noopener,noreferrer');
   } else {
-    const compose = new URL('https://mail.google.com/mail/');
-    compose.searchParams.set('view', 'cm');
-    compose.searchParams.set('fs', '1');
-    compose.searchParams.set('to', 'mohamadhaytham2003@gmail.com');
-    compose.searchParams.set('su', 'Project inquiry - ' + data.get('type'));
-    compose.searchParams.set('body', [
-      'Hi Mohammad,', '',
-      'Name: ' + data.get('client').trim(),
-      'Email: ' + data.get('email'),
-      'Project type: ' + data.get('type'),
-      'Budget: ' + (data.get('budget') || 'Open'),
-      'Timeline: ' + (data.get('timeline') || 'Flexible'),
-      '', 'Project details:', data.get('idea').trim()
-    ].join('\n'));
-    window.open(compose.href, '_blank', 'noopener,noreferrer');
+    startVerification();
   }
 });
+
+const endpoint = ''; // Public Worker URL, without trailing slash
+const sitekey = ''; // Public Turnstile site key
+const statusLine = document.querySelector('#feedback');
+const send = brief.querySelector('[value="email"]');
+let widget;
+function startVerification() {
+  if (send.disabled) return;
+  if (!endpoint || !sitekey) {
+    statusLine.textContent = 'The form is temporarily unavailable. Please use WhatsApp.';
+    return;
+  }
+  send.disabled = true;
+  statusLine.textContent = 'Verifying your request…';
+  const fail = message => {
+    statusLine.textContent = message;
+    send.disabled = false;
+  };
+  const retry = () => fail('Verification failed. Try again or use WhatsApp.');
+  const render = () => {
+    if (widget !== undefined) turnstile.remove(widget);
+    widget = turnstile.render('#verify', {
+      sitekey, action: 'contact', size: 'flexible', retry: 'never',
+      'error-callback': retry, 'expired-callback': retry, 'timeout-callback': retry,
+      callback: async token => {
+        if (!brief.reportValidity()) return fail('Check the required fields and try again.');
+        const fields = Object.fromEntries(new FormData(brief));
+        delete fields['cf-turnstile-response'];
+        statusLine.textContent = 'Submitting…';
+        try {
+          const res = await fetch(endpoint + '/contact', {
+            method: 'POST', headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({...fields,token}), signal: AbortSignal.timeout(15000)
+          });
+          if (res.status === 429) return fail('Too many requests. Please try later or use WhatsApp.');
+          if (!res.ok || !(await res.json()).ok) return retry();
+          brief.reset();
+          statusLine.textContent = 'Thank you. Your inquiry has been received.';
+          send.disabled = false;
+        } catch { retry(); }
+        finally { turnstile.remove(widget); widget = undefined; }
+      }
+    });
+  };
+  if (window.turnstile) return render();
+  const script = document.createElement('script');
+  script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  script.onload = render;
+  script.onerror = retry;
+  document.head.append(script);
+}

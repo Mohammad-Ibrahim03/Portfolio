@@ -1,0 +1,10 @@
+name = "portfolio-inquiries"
+main = "index.mjs"
+compatibility_date = "2025-09-01"
+workers_dev = true
+[triggers]
+crons = ["0 2 * * *"]
+[[d1_databases]]
+binding = "DB"
+database_name = "portfolio-inquiries"
+database_id = "REPLACE_WITH_D1_ID"
