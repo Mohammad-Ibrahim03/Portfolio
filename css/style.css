@@ -270,3 +270,10 @@ details p{margin:0 0 20px;max-width:75ch}
  :root{scroll-padding-top:136px}
 }
 @media(max-width:380px){#menu-div ul{font-size:13px;gap:4px}}
+
+.service-art{background:url("../img/service-art.png") 0 0/200% 200% no-repeat;aspect-ratio:3/2;border-radius:14px;margin:auto;width:min(100%,60svh)}
+.art-2{background-position:100% 0}
+.art-3{background-position:0 100%}
+.art-4{background-position:100% 100%}
+@media(max-width:760px){.service-art{width:min(100%,42svh)}}
+@media(max-height:700px){.service-art{width:min(100%,30svh)}}

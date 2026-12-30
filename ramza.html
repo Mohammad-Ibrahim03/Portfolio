@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ramza case study | Mohammad Ibrahim</title>
+  <meta name="description" content="I coordinated requirements and connected admin tables to the marketplace API.">
+  <link rel="icon" href="img/mi-dark.svg">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('portfolioTheme') || 'dark'; } catch {}</script>
+  <link rel="stylesheet" href="css/style.css?v=case3">
+  <link rel="stylesheet" href="css/study.css">
+  <script defer src="theme.js"></script>
+</head>
+<body>
+  <header><nav>
+    <a class="brand" href="index.html"><img class="mark-dark" src="img/mi-dark.svg" alt=""><img class="mark-light" src="img/mi-light.svg" alt=""><span>Mohammad <strong>Ibrahim</strong></span></a>
+    <a href="index.html?project=ramza#projects">← Portfolio</a>
+    <button id="theme" aria-label="Switch theme">☀</button>
+  </nav></header>
+  <main>
+    <section class="intro">
+      <div>
+        <span class="sub-title">CASE STUDY &nbsp; 01 / 05</span>
+        <h1>Ramza</h1>
+        <h2>From a creative brief to a shortlist</h2>
+        <p><strong>Project lead · Backend &amp; API development</strong></p>
+        <p>Laravel · MariaDB · Blade · REST API · Postman</p>
+        <a class="btn dark-btn" href="#role">My contribution ↓</a>
+      </div>
+      <figure><a href="img/projects/ramza-admin.jpg"><img src="img/projects/ramza-admin.jpg" alt="Marketplace administration with demonstration records"></a><figcaption>Marketplace administration with demonstration records · Demo</figcaption></figure>
+    </section>
+    <section class="story">
+      <h2>The problem</h2>
+      <div><p>A client looking for a designer needs to compare actual work and review applications against one brief. Behind the scenes, staff need to inspect and update marketplace records without losing the context of the request.</p><p>A portfolio shows what someone can do. An application explains why they fit one particular job. We kept those two records separate so a creative can reuse their work across opportunities.</p></div>
+    </section>
+    <section class="story">
+      <h2>How we solved it</h2>
+      <div><p>Clients browse portfolios, publish a brief and review applicants. For administrators, a paginated records view connects those activities to the underlying data. Staff can inspect an entry before choosing an available action.</p><aside><h3>Editing a record safely</h3><p>An administrator filters a list, opens an entry and edits the fields available for that record type. The form uses field definitions from the API. After saving, the table reloads so the administrator can see the stored value.</p></aside></div>
+    </section>
+    <section id="role" class="story">
+      <h2>My contribution</h2>
+      <div><ol><li>I helped define marketplace requirements and coordinate delivery across the team.</li>
+        <li>I contributed to the Laravel admin API and connected the records tables to it with JavaScript. I implemented page loading, record actions and forms driven by field definitions.</li>
+        <li>I documented requests in Postman so developers can check an endpoint independently of the interface.</li></ol>
+        <h3>See the code</h3>
+        <a class="source" href="https://github.com/Mohammad-Ibrahim03/Ramza/commit/3a2f0a69f6e057d30c5c478f4af97a659a83cf69" target="_blank" rel="noopener">Admin tables and API requests ↗</a>
+        <a class="source" href="https://github.com/Mohammad-Ibrahim03/Ramza" target="_blank" rel="noopener">Project repository ↗</a>
+      </div>
+    </section>
+    <section class="story"><h2>The result</h2><p>An administrator can inspect and change a record in the browser. A developer investigating a problem can repeat the same request in Postman to narrow down where it happened.</p></section>
+    <section class="more"><a class="btn dark-btn" href="index.html#contact">Discuss your project ↗</a><a href="nabat.html">Next case study · Nabat →</a></section>
+  </main>
+</body>
+</html>

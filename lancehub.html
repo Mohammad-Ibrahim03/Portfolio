@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LanceHub case study | Mohammad Ibrahim</title>
+  <meta name="description" content="I developed course moderation, enrollment reporting and assessment workflows in React and Laravel.">
+  <link rel="icon" href="img/mi-dark.svg">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('portfolioTheme') || 'dark'; } catch {}</script>
+  <link rel="stylesheet" href="css/style.css?v=case3">
+  <link rel="stylesheet" href="css/study.css">
+  <script defer src="theme.js"></script>
+</head>
+<body>
+  <header><nav>
+    <a class="brand" href="index.html"><img class="mark-dark" src="img/mi-dark.svg" alt=""><img class="mark-light" src="img/mi-light.svg" alt=""><span>Mohammad <strong>Ibrahim</strong></span></a>
+    <a href="index.html?project=lancehub#projects">← Portfolio</a>
+    <button id="theme" aria-label="Switch theme">☀</button>
+  </nav></header>
+  <main>
+    <section class="intro">
+      <div>
+        <span class="sub-title">CASE STUDY &nbsp; 05 / 05</span>
+        <h1>LanceHub</h1>
+        <h2>Following a learner from enrollment to grading</h2>
+        <p><strong>React &amp; Laravel developer · Learning workflows</strong></p>
+        <p>React · Laravel · Vite · SQL</p>
+        <a class="btn dark-btn" href="#role">My contribution ↓</a>
+      </div>
+      <figure><a href="img/projects/lancehub-courses.png"><img src="img/projects/lancehub-courses.png" alt="LanceHub course administration interface"></a><figcaption>LanceHub course administration interface · Demo</figcaption></figure>
+    </section>
+    <section class="story">
+      <h2>The problem</h2>
+      <div><p>An enrollment tells staff who joined a course. It does not tell them whether a learner completed an assessment, submitted a file or received feedback. Instructors and students also need different permissions over the same lesson.</p><p>A quiz attempt must belong to an enrolled student. Only the appropriate instructor should edit the assessment or review submissions. Administrators need visibility into progress without changing the learner’s record from the reporting screen.</p></div>
+    </section>
+    <section class="story">
+      <h2>How we solved it</h2>
+      <div><p>We linked assessments to lessons and kept course moderation separate from enrollment reporting. The instructor creates a quiz or assignment, the student submits work, and the instructor reviews the result. Administrators can inspect enrollment details.</p><aside><h3>Starting a timed quiz</h3><p>The student selects an assessment. The server checks enrollment and confirms the attempt before the interface starts the quiz. For file assignments, the submission sends the selected file to private storage for review and possible revision.</p></aside></div>
+    </section>
+    <section id="role" class="story">
+      <h2>My contribution</h2>
+      <div><ol><li>I built React administration views for course metrics, unpublishing confirmation and enrollment filters. I connected them to Laravel endpoints for moderation and read-only progress, results and payment details.</li>
+        <li>I implemented instructor assessment editing and grading, plus student quiz and assignment flows. I also contributed the searchable instructor directory.</li>
+        <li>I wrote feature tests for access boundaries, grading, private uploads and revisions, and fixed the quiz start sequence to wait for server confirmation.</li></ol>
+        <h3>See the code</h3>
+        <a class="source" href="https://github.com/salahqr/freelance-llms-/commit/108f897089b9ce950c58293e356b63aa3ec430d0" target="_blank" rel="noopener">Moderation and enrollment APIs ↗</a>
+        <a class="source" href="https://github.com/salahqr/freelance-llms-/commit/abeabba53574a7d20ce6cdabea6406416ac9683d" target="_blank" rel="noopener">Progress and enrollment filters ↗</a>
+        <a class="source" href="https://github.com/salahqr/freelance-llms-/commit/355b380f43b438bf33d89ddb0afb6beb4f546347" target="_blank" rel="noopener">Learning workflow tests ↗</a>
+        <a class="source" href="https://github.com/salahqr/freelance-llms-/commit/4687a0b64ddcd237bee05b4274751fbaccd6cf06" target="_blank" rel="noopener">Quiz attempt confirmation ↗</a>
+        <a class="source" href="https://github.com/salahqr/freelance-llms-" target="_blank" rel="noopener">Project repository ↗</a>
+      </div>
+    </section>
+    <section class="story"><h2>The result</h2><p>Staff can investigate an enrollment without editing it. Students and instructors have separate paths for submitting and reviewing work, with server-side checks behind those actions.</p></section>
+    <section class="more"><a class="btn dark-btn" href="index.html#contact">Discuss your project ↗</a><a href="ramza.html">Next case study · Ramza →</a></section>
+  </main>
+</body>
+</html>

@@ -1,17 +1,3 @@
-const theme = document.querySelector('#theme');
-const root = document.documentElement;
-function setTheme(light) {
-  root.dataset.theme = light ? 'light' : 'dark';
-  theme.textContent = light ? '☾' : '☀';
-  theme.title = 'Switch to ' + (light ? 'dark' : 'light') + ' mode';
-  theme.setAttribute('aria-label', theme.title);
-}
-setTheme(root.dataset.theme === 'light');
-theme.onclick = () => {
-  setTheme(root.dataset.theme !== 'light');
-  try { localStorage.setItem('portfolioTheme', root.dataset.theme); } catch {}
-};
-
 const gallery = document.querySelector('#projects');
 const track = gallery.querySelector('.project-evidence-grid');
 const slides = [...track.children];
@@ -54,7 +40,8 @@ function show(index, direction = 0) {
 // Overlap slides so the tallest one sizes the grid at each viewport width.
 track.classList.add('carousel-ready');
 controls.hidden = false;
-show(0);
+const selected = new URLSearchParams(location.search).get('project');
+show(Math.max(0, slides.findIndex(slide => slide.dataset.project === selected)));
 controls.firstElementChild.onclick = () => show(current-1,-1);
 controls.querySelector('[aria-label="Next project"]').onclick = () => show(current+1,1);
 gallery.onkeydown = e => {
