@@ -10,7 +10,7 @@
       try { document.documentElement.dataset.theme = localStorage.getItem('portfolioTheme') || 'dark'; } catch {}
     </script>
     <script src="theme.js?v=reveal1" defer></script>
-    <script src="portfolio.js?v=gmail1" defer></script>
+    <script src="portfolio.js?v=protected1" defer></script>
     <link rel="stylesheet" href="css/style.css?v=reveal1" />
   </head>
   <body>
@@ -351,9 +351,7 @@
             <span class="sub-title">CONTACT ME</span>
             <h2 id="contact-title">Have a project <span>in mind?</span></h2>
             <p>Tell me what you want to build, who it’s for, and when you’d like to launch. If you’re still exploring the idea, just tell me what’s getting in your way.</p>
-            <a class="social-icon" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mohamadhaytham2003%40gmail.com" target="_blank" rel="noopener noreferrer">
-              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2z M2 6l10 8L22 6"/></svg> Email me
-            </a>
+            <a class="social-icon" href="#brief">Start a project</a>
           </div>
           <form id="brief" method="dialog">
             <h3>Tell me about your project</h3>
@@ -363,9 +361,11 @@
             <label>Budget (optional)<input name="budget" maxlength="40" placeholder="Amount and currency"></label>
             <label>Timeline (optional)<input name="timeline" maxlength="50" placeholder="Target date"></label>
             <label class="wide">What would you like to change or build?<textarea required rows="4" name="idea" maxlength="700"></textarea></label>
-            <small class="wide">Review your draft in Gmail or WhatsApp, then press Send there.</small>
+            <small class="wide">Contact Me uses Cloudflare to verify your request and temporarily store it encrypted for my daily email summary. Please leave out sensitive details. WhatsApp opens a separate draft.</small>
             <button class="btn dark-btn" value="email">Contact Me</button>
             <button class="btn light-btn" value="wa">WhatsApp</button>
+            <div class="wide" id="verify"></div>
+            <p class="wide" role="status" id="feedback"></p>
           </form>
           <div class="contact-options">
             <a class="contact-link" href="https://www.linkedin.com/in/mohammad-ibrahim03/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4v12H3z M5 3a2 2 0 1 0 0 4 2 2 0 1 0 0-4 M11 21V9h4v2c3-4 7-2 7 3v7h-4v-7c0-3-3-3-3 0v7z"/></svg>LinkedIn</a>
