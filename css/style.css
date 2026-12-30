@@ -319,9 +319,9 @@ details p{margin:0 0 20px;max-width:75ch}
 :root[data-theme=light] #contact-result svg{background:#e8effc;color:var(--blue)}
 #contact-result[data-state=later] svg{color:#a15308;background:#fff2ce}
 #contact-result[data-state=later] .sent,#contact-result[data-state=sent] .later{display:none}
-#contact-result h2{font-size:1.55rem;line-height:30px;letter-spacing:-.02em;margin:0}
-#contact-result p{font-size:1rem;line-height:1.6;max-width:320px;margin:10px auto 0;text-wrap:balance}
-#contact-result button{width:100%;margin-top:26px;min-height:48px}
+#contact-result h2{font-size:25px;line-height:30px;letter-spacing:-.02em;margin:0}
+#contact-result p{font-size:1rem;line-height:1.6;max-width:320px;margin:10px auto 0;text-wrap:wrap}
+#contact-result button{font-size:15px;width:100%;margin-top:26px;min-height:48px}
 @media(prefers-reduced-motion:no-preference){
  #contact-result[open]{animation:notice-in .24s ease-out}
  #contact-result[open] .sent{stroke-dasharray:22;animation:notice-check .38s .12s ease-out backwards}
@@ -329,6 +329,6 @@ details p{margin:0 0 20px;max-width:75ch}
  @keyframes notice-check{from{stroke-dashoffset:22}}
 }
 #contact-result #result-whatsapp{margin-top:10px;background:var(--panel);color:var(--ink)}
-#contact-result button:focus:not(:focus-visible){outline:none}
-#contact-result .result-x{position:absolute;top:12px;right:14px;margin:0;width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);font:400 26px/1 Arial,sans-serif}
+#contact-result h2:focus,#contact-result button:focus:not(:focus-visible){outline:none}
+#contact-result .result-x{position:absolute;top:12px;right:14px;margin:0;min-width:40px;width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);font:400 22px/1 Arial,sans-serif}
 #contact-result .result-x:hover{background:var(--wash);color:var(--ink)}
