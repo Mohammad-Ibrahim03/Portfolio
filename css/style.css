@@ -295,19 +295,19 @@ details p{margin:0 0 20px;max-width:75ch}
 }
 
 #theme{width:46px;height:46px;flex:none;line-height:1}
-@keyframes reveal-light{
- from{clip-path:circle(0 at var(--reveal-origin))}
- to{clip-path:circle(var(--reveal-radius) at var(--reveal-origin))}
+@keyframes smoke-reveal{
+ from{mask-size:0px 0px;mask-position:var(--origin-x) var(--origin-y)}
+ to{mask-size:calc(2 * var(--extent)) calc(2 * var(--extent));
+    mask-position:calc(var(--origin-x) - var(--extent)) calc(var(--origin-y) - var(--extent))}
 }
 @media(prefers-reduced-motion:no-preference){
  .switching::view-transition-old(root),.switching::view-transition-new(root){
    animation:none;mix-blend-mode:normal;
  }
- .switching[data-theme=light]::view-transition-new(root),
- .switching[data-theme=dark]::view-transition-old(root){
-   z-index:2;animation:reveal-light 620ms cubic-bezier(.45,0,.25,1) both;
+ .switching::view-transition-new(root){
+   z-index:2;mask-image:var(--smoke);mask-repeat:no-repeat;
+   animation:smoke-reveal 920ms cubic-bezier(.36,.05,.38,1) both;
  }
- .switching[data-theme=dark]::view-transition-old(root){animation-direction:reverse}
 }
 @media(max-width:500px){
  footer ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0 4px}
