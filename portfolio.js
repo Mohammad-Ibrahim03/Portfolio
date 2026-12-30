@@ -109,9 +109,29 @@ window.addEventListener('resize', positionServices);
 positionServices();
 
 const brief = document.querySelector('#brief');
+const draftKey = 'portfolio:brief:v1';
+const draftNames = ['client','email','type','budget','timeline','idea'];
+function saveBrief() {
+  try {
+    const draft = Object.fromEntries(draftNames.map(name => [name, brief.elements.namedItem(name).value]));
+    sessionStorage.setItem(draftKey, JSON.stringify(draft));
+  } catch { /* The form still works when storage is blocked. */ }
+}
+try {
+  const draft = JSON.parse(sessionStorage.getItem(draftKey));
+  for (const name of draftNames) {
+    const field = brief.elements.namedItem(name);
+    if (typeof draft?.[name] !== 'string') continue;
+    if (field.options && !Array.from(field.options).some(o => o.value === draft[name])) continue;
+    field.value = draft[name];
+  }
+} catch { /* Ignore unavailable or invalid drafts. */ }
+brief.addEventListener('input', saveBrief);
+brief.addEventListener('change', saveBrief);
 document.querySelectorAll('.service-item a[href="#contact"]').forEach(link => {
   link.addEventListener('click', () => {
     brief.elements.type.value = link.closest('.service-item').querySelector('h3').textContent.trim();
+    saveBrief();
   });
 });
 brief.addEventListener('submit', event => {
@@ -135,7 +155,13 @@ const sitekey = '0x4AAAAAAHJlrVT5k3L3XNYp'; // Public Turnstile site key
 const statusLine = document.querySelector('#feedback');
 const send = brief.querySelector('[value="email"]');
 const resultDialog = document.querySelector('#contact-result');
-resultDialog.querySelector('button').addEventListener('click', () => resultDialog.close());
+resultDialog.addEventListener('click', event => {
+  if (event.target.closest('[data-dismiss]')) return resultDialog.close();
+  if (event.target !== resultDialog) return;
+  const rect = resultDialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) resultDialog.close();
+});
 resultDialog.querySelector('#result-whatsapp').addEventListener('click', () => {
   resultDialog.close();
   brief.requestSubmit(brief.querySelector('[value="wa"]'));
@@ -181,7 +207,10 @@ function startVerification() {
           });
           if (res.status === 429) return showContactResult(false);
           if (!res.ok || !(await res.json()).ok) return retry();
-          brief.reset();
+          if (draftNames.every(name => brief.elements.namedItem(name).value === fields[name])) {
+            brief.reset();
+            try { sessionStorage.removeItem(draftKey); } catch { /* Storage disabled */ }
+          }
           showContactResult(true);
         } catch { retry(); }
         finally { turnstile.remove(widget); widget = undefined; }

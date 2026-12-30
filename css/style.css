@@ -329,3 +329,6 @@ details p{margin:0 0 20px;max-width:75ch}
 }
 #contact-result[data-state=sent] #result-whatsapp{display:none}
 #contact-result #result-whatsapp{margin-top:10px;background:#13764d;color:white}
+
+#contact-result .result-x{position:absolute;top:6px;right:6px;margin:0;width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);font:400 26px/1 Arial,sans-serif}
+#contact-result .result-x:hover{background:var(--wash);color:var(--ink)}
