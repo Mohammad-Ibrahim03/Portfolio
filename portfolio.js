@@ -130,8 +130,8 @@ brief.addEventListener('submit', event => {
   }
 });
 
-const endpoint = ''; // Public Worker URL, without trailing slash
-const sitekey = ''; // Public Turnstile site key
+const endpoint = 'https://portfolio-inquiries.mi-portfolio-03.workers.dev'; // Public Worker URL, without trailing slash
+const sitekey = '0x4AAAAAAHJlrVT5k3L3XNYp'; // Public Turnstile site key
 const statusLine = document.querySelector('#feedback');
 const send = brief.querySelector('[value="email"]');
 let widget;
