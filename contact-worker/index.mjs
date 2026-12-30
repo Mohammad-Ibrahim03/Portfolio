@@ -8,13 +8,28 @@ async function digest(secret, value) {
   const key = await crypto.subtle.importKey('raw',bytes.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);
   return Array.from(new Uint8Array(await crypto.subtle.sign('HMAC',key,bytes.encode(value))),v=>v.toString(16).padStart(2,'0')).join('');
 }
+async function transform(secret,body,decode=false){
+  const hex=await digest(secret,'portfolio:body:v1');
+  const raw=Uint8Array.from(hex.match(/../g),s=>parseInt(s,16));
+  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+  if(decode){
+    const data=Uint8Array.from(atob(body),c=>c.charCodeAt(0));
+    return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12)));
+  }
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(body));
+  return btoa(String.fromCharCode(...iv,...new Uint8Array(encrypted)));
+}
 export default {
  async fetch(req,env) {
   const path = new URL(req.url).pathname;
   if (path === '/digest' && req.method === 'GET') {
-    if (!env.READ_KEY || req.headers.get('authorization') !== 'Bearer '+env.READ_KEY) return reply(403);
+    if (!env.DIGEST_KEY || req.headers.get('authorization') !== 'Bearer '+env.DIGEST_KEY) return reply(403);
     const after = Number(new URL(req.url).searchParams.get('after'));
+    if(!Number.isSafeInteger(after)||after<0) return reply(400);
+    await env.DB.prepare('DELETE FROM requests WHERE created < unixepoch()-604800').run();
     const rows = await env.DB.prepare('SELECT id,body FROM requests WHERE id>? ORDER BY id LIMIT 40').bind(after).all();
+    for(const row of rows.results) row.body=await transform(env.HASH_KEY,row.body,true);
     return Response.json(rows.results,{headers:{'Cache-Control':'no-store'}});
   }
   if (path !== '/contact' || req.headers.get('origin') !== origin) return reply(403);
@@ -35,15 +50,12 @@ export default {
     method:'POST',body:new URLSearchParams({secret:env.TURNSTILE_SECRET,response:data.token,remoteip:ip})
   }).then(r=>r.json()).catch(()=>null);
   if(!check?.success || check.hostname !== new URL(origin).hostname || check.action !== 'contact') return reply(403);
-  const fingerprint = await digest(env.HASH_KEY,fields.email.toLowerCase()+'|'+fields.idea.toLowerCase().replace(/\s+/g,' '));
+  const fingerprint = await digest(env.HASH_KEY,ip+'|'+fields.email.toLowerCase()+'|'+fields.idea.toLowerCase().replace(/\s+/g,' '));
   const network = await digest(env.HASH_KEY,ip);
-  const cap = Number(env.HOURLY_CAP), perIp = Number(env.IP_CAP);
-  if(!Number.isSafeInteger(cap)||!Number.isSafeInteger(perIp)||cap<1||perIp<1) return reply(503);
   const result = await env.DB.prepare(`INSERT INTO requests(body,network,fingerprint)
-    SELECT ?,?,? WHERE (SELECT count(*) FROM requests WHERE created>unixepoch()-3600)<? AND
-    (SELECT count(*) FROM requests WHERE network=? AND created>unixepoch()-3600)<?
+    SELECT ?,?,? WHERE (SELECT count(*) FROM requests WHERE network=? AND created>unixepoch()-3600)<?
     AND NOT EXISTS(SELECT 1 FROM requests WHERE fingerprint=? AND created>unixepoch()-86400)`)
-    .bind(JSON.stringify(fields),network,fingerprint,cap,network,perIp,fingerprint).run();
+    .bind(await transform(env.HASH_KEY,JSON.stringify(fields)),network,fingerprint,network,2,fingerprint).run();
   return result.meta.changes ? reply(201,{ok:true}) : reply(429);
  },
  async scheduled(event,env) {
