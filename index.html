@@ -9,8 +9,8 @@
     <script>
       try { document.documentElement.dataset.theme = localStorage.getItem('portfolioTheme') || 'dark'; } catch {}
     </script>
-    <script src="theme.js?v=reveal1" defer></script>
-    <script src="portfolio.js?v=protected1" defer></script>
+    <script src="theme.js?v=notice2" defer></script>
+    <script src="portfolio.js?v=notice2" defer></script>
     <link rel="stylesheet" href="css/style.css?v=reveal1" />
   </head>
   <body>
@@ -361,7 +361,7 @@
             <label>Budget (optional)<input name="budget" maxlength="40" placeholder="Amount and currency"></label>
             <label>Timeline (optional)<input name="timeline" maxlength="50" placeholder="Target date"></label>
             <label class="wide">What would you like to change or build?<textarea required rows="4" name="idea" maxlength="700"></textarea></label>
-            <small class="wide">Choose Contact Me to send me your project details directly, or WhatsApp to review your message before sending it.</small>
+            <small class="wide">Use <strong>Contact Me</strong> to reach me by email, or start a chat on <strong>WhatsApp</strong>.</small>
             <button class="btn dark-btn" value="email">Contact Me</button>
             <button class="btn light-btn" value="wa">WhatsApp</button>
             <div class="wide" id="verify"></div>
@@ -395,5 +395,15 @@
       </a>
       <small class="copyright">© 2026 Mohammad Ibrahim. All rights reserved.</small>
     </footer>
+    <dialog id="contact-result" aria-labelledby="result-title" aria-describedby="result-detail">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path class="sent" d="m5 12 4.5 4.5L19 7"/>
+        <g class="later"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
+      </svg>
+      <h2 id="result-title"></h2>
+      <p id="result-detail"></p>
+      <button type="button" class="btn dark-btn" autofocus>Got it</button>
+      <button type="button" id="result-whatsapp">Message me on WhatsApp</button>
+    </dialog>
   </body>
 </html>

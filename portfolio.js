@@ -134,6 +134,22 @@ const endpoint = 'https://portfolio-inquiries.mi-portfolio-03.workers.dev'; // P
 const sitekey = '0x4AAAAAAHJlrVT5k3L3XNYp'; // Public Turnstile site key
 const statusLine = document.querySelector('#feedback');
 const send = brief.querySelector('[value="email"]');
+const resultDialog = document.querySelector('#contact-result');
+resultDialog.querySelector('button').addEventListener('click', () => resultDialog.close());
+resultDialog.querySelector('#result-whatsapp').addEventListener('click', () => {
+  resultDialog.close();
+  brief.requestSubmit(brief.querySelector('[value="wa"]'));
+});
+function showContactResult(sent) {
+  statusLine.textContent = '';
+  send.disabled = false;
+  resultDialog.dataset.state = sent ? 'sent' : 'later';
+  resultDialog.querySelector('h2').textContent = sent ? 'Message sent!' : 'Sending temporarily limited';
+  resultDialog.querySelector('p').textContent = sent
+    ? 'Thanks for reaching out. I’ve received your message and will reply by email.'
+    : 'You’ve sent too many requests in a short time. You can message me on WhatsApp or try again later.';
+  resultDialog.showModal();
+}
 let widget;
 function startVerification() {
   if (send.disabled) return;
@@ -163,11 +179,10 @@ function startVerification() {
             method: 'POST', headers: {'Content-Type':'application/json'},
             body: JSON.stringify({...fields,token}), signal: AbortSignal.timeout(15000)
           });
-          if (res.status === 429) return fail('Too many requests. Please try later or use WhatsApp.');
+          if (res.status === 429) return showContactResult(false);
           if (!res.ok || !(await res.json()).ok) return retry();
           brief.reset();
-          statusLine.textContent = 'Thank you. Your inquiry has been received.';
-          send.disabled = false;
+          showContactResult(true);
         } catch { retry(); }
         finally { turnstile.remove(widget); widget = undefined; }
       }
