@@ -120,3 +120,25 @@ const serviceResize = new ResizeObserver(positionServices);
 [siteHeader, ...serviceCards].forEach(element => serviceResize.observe(element));
 window.addEventListener('resize', positionServices);
 positionServices();
+
+const brief = document.querySelector('#brief');
+document.querySelectorAll('.service-item a[href="#contact"]').forEach(link => {
+  link.addEventListener('click', () => {
+    brief.elements.type.value = link.closest('.service-item').querySelector('h3').textContent.trim();
+  });
+});
+brief.addEventListener('submit', event => {
+  event.preventDefault();
+  const data = new FormData(brief);
+  const body = ['Hi Mohammad,', data.get('idea').trim(), '',
+    'Project: ' + data.get('type'),
+    'Budget: ' + (data.get('budget') || 'Open'),
+    'Timeline: ' + (data.get('timeline') || 'Flexible'),
+    data.get('client').trim(), data.get('email')].join('\n');
+  const text = encodeURIComponent(body);
+  if (event.submitter?.value === 'wa') {
+    window.open('https://wa.me/962789788274?text=' + text, '_blank', 'noopener,noreferrer');
+  } else {
+    location.href = 'mailto:mohamadhaytham2003@gmail.com?subject=' + encodeURIComponent(data.get('type')) + '&body=' + text;
+  }
+});

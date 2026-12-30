@@ -237,3 +237,36 @@ footer a{gap:10px}
   .service-item h3{margin-bottom:4px}
   .preview-card img{max-height:20svh}
 }
+
+.promise{font-size:clamp(18px,1.6vw,22px);font-weight:650;color:var(--ink);line-height:1.35;margin-top:22px}
+.benefits,.questions,#brief{display:grid;gap:16px;margin-top:24px}
+.benefits{grid-template-columns:repeat(auto-fit,minmax(min(232px,100%),1fr))}
+.benefits article,.example,#brief,details{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:22px}
+.benefits h3{margin-top:14px;font-size:21px}
+.example{margin-top:16px;background:var(--wash)}
+.example p{max-width:86ch;margin:6px 0 12px}
+.example a,summary::after{color:var(--accent)}
+.project-evidence-card p strong{display:block;color:var(--accent)}
+.questions{gap:10px}
+details{padding:0 22px}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:650;cursor:pointer;padding:16px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 20px;max-width:75ch}
+#brief{grid-template-columns:1fr 1fr;margin:0}
+#brief h3,#brief .wide,.contact-options{grid-column:1/-1}
+#brief label{font-weight:600;font-size:14px}
+#brief :is(input,select,textarea){display:block;margin-top:6px;padding:11px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:400 16px/1.4 'Segoe UI',Arial,sans-serif}
+#brief small{color:var(--muted)}
+.contact-options{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+#contact .contact-grid{gap:32px}
+@media(max-width:760px){#marketing-myself a:last-child{grid-column:1/-1}}
+@media(max-width:540px){#brief{grid-template-columns:1fr;padding:16px}.contact-options{grid-template-columns:1fr}}
+@media(min-width:761px) and (max-width:960px){
+ nav{height:auto;padding:8px 0;gap:4px}
+ #menu-div{order:4;width:100%}
+ #menu-div ul{justify-content:center}
+ :root{scroll-padding-top:136px}
+}
+@media(max-width:380px){#menu-div ul{font-size:13px;gap:4px}}
