@@ -3,7 +3,7 @@ const root = document.documentElement;
 function setTheme(light) {
   root.dataset.theme = light ? 'light' : 'dark';
   theme.textContent = light ? '☾' : '☀';
-  theme.title = 'Switch to ' + (light ? 'dark' : 'light') + ' mode';
+  theme.title = tr(light ? 'Switch to dark mode' : 'Switch to light mode');
   theme.setAttribute('aria-label', theme.title);
 }
 setTheme(root.dataset.theme === 'light');
@@ -76,3 +76,5 @@ theme.onclick = async () => {
     switching = false;
   }
 };
+
+document.addEventListener('languagechange',()=>setTheme(root.dataset.theme==='light'));

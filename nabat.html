@@ -4,26 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nabat case study | Mohammad Ibrahim</title>
-  <meta name="description" content="I built the storefront, login and registration views and integrated them into the PHP application.">
+  <meta name="description" content="I built the storefront and account screens and integrated them into the team’s application.">
   <link rel="icon" href="img/mi-dark.svg">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('portfolioTheme') || 'dark'; } catch {}</script>
-  <link rel="stylesheet" href="css/style.css?v=reveal1">
-  <link rel="stylesheet" href="css/study.css">
-  <script defer src="theme.js?v=reveal1"></script>
+  <link rel="stylesheet" href="css/style.css?v=ar20261231b">
+  <link rel="stylesheet" href="css/study.css?v=ar20261231b">
+  <script defer src="translations.js?v=ar20261231b"></script>
+  <script defer src="theme.js?v=ar20261231b"></script>
 </head>
 <body>
   <header><nav>
     <a class="brand" href="index.html"><img class="mark-dark" src="img/mi-dark.svg" alt=""><img class="mark-light" src="img/mi-light.svg" alt=""><span>Mohammad <strong>Ibrahim</strong></span></a>
     <a href="index.html?project=nabat#projects">← Portfolio</a>
-    <button id="theme" aria-label="Switch theme">☀</button>
+    <button type="button" id="language" lang="ar" aria-label="العربية">العربية</button>
+        <button id="theme" aria-label="Switch theme">☀</button>
   </nav></header>
   <main>
     <section class="intro">
       <div>
         <span class="sub-title">CASE STUDY &nbsp; 02 / 05</span>
         <h1>Nabat</h1>
-        <h2>From plant discovery to a customer account</h2>
-        <p><strong>Frontend developer · PHP MVC integration</strong></p>
+        <h2>Browsing a plant store before signing up</h2>
+        <p><strong>Storefront and account screens</strong></p>
         <p>HTML · CSS · JavaScript · PHP MVC</p>
         <a class="btn dark-btn" href="#role">My contribution ↓</a>
       </div>
@@ -31,23 +33,23 @@
     </section>
     <section class="story">
       <h2>The problem</h2>
-      <div><p>A first-time visitor may want to explore the collection before making an account. A returning shopper already knows what they want and needs a short route to sign in. Both journeys start on the same page.</p><p>The landing page had to introduce the range without turning account creation into the first task. The team also needed pages that worked inside its existing PHP project structure.</p></div>
+      <div><p>A new visitor wants to explore the plants. A returning shopper wants to sign in without going through registration again.</p><p>The store needed to serve both visitors from the same starting point, including on a phone.</p></div>
     </section>
     <section class="story">
       <h2>How we solved it</h2>
-      <div><p>We gave browsing and account access distinct paths. The home page introduces the collection, while dedicated login and registration screens keep the questions relevant to each visitor.</p><aside><h3>Connecting three separate views</h3><p>A visitor explores the storefront on a phone and opens registration. Someone who already has an account can switch to login. Both pages must still load their styles, scripts and images when reached through the application router.</p></aside></div>
+      <div><p>We presented the plant collections on the home page and gave visitors separate routes to create an account or sign in.</p><aside><h3>Already have an account?</h3><p>A shopper who opens registration by mistake can go straight to sign-in from that screen instead of going back through the store.</p></aside></div>
     </section>
     <section id="role" class="story">
       <h2>My contribution</h2>
-      <div><ol><li>I built the responsive landing page, including its navigation, rotating hero and collection presentation.</li>
-        <li>I implemented the login and registration interfaces, including the phone input and the links between the two forms.</li>
-        <li>I integrated the views into the shared MVC structure and adjusted links and asset paths for the team’s application. My scope here was the storefront and account entry screens.</li></ol>
+      <div><ol><li>I built the store’s home page, including the navigation, changing featured images and collection sections.</li>
+        <li>I built the registration and sign-in screens, including the phone field and links between the two forms.</li>
+        <li>I integrated these three screens into the team’s existing application and updated the links so the images and styles load from each page.</li></ol>
         <h3>See the code</h3>
         <a class="source" href="https://github.com/Mohammad-Ibrahim03/Nabat-MVC/commit/e66426c47eb5c574ba72ad356076739473f58bae" target="_blank" rel="noopener">Storefront and account integration ↗</a>
         <a class="source" href="https://github.com/Mohammad-Ibrahim03/Nabat-MVC" target="_blank" rel="noopener">Project repository ↗</a>
       </div>
     </section>
-    <section class="story"><h2>The result</h2><p>Visitors have distinct routes to browse, register or sign in. The three screens use the same visual language and run within the team’s PHP application.</p></section>
+    <section class="story"><h2>The result</h2><p>Visitors can explore the collection first, then choose the right account screen when they are ready.</p></section>
     <section class="more"><a class="btn dark-btn" href="index.html#contact">Discuss your project ↗</a><a href="evolvia.html">Next case study · Evolvia →</a></section>
   </main>
 </body>

@@ -11,7 +11,7 @@ let timer;
 function schedule() {
   clearTimeout(timer);
   rotation.dataset.paused = String(paused);
-  rotation.title = paused ? 'Play slideshow' : 'Pause slideshow';
+  rotation.title = tr(paused ? 'Play slideshow' : 'Pause slideshow');
   rotation.setAttribute('aria-label',rotation.title);
   const blocked = paused || touching || document.hidden ||
     track.contains(document.activeElement) || gallery.querySelector('button:not(#rotation):focus-visible');
@@ -43,12 +43,12 @@ controls.hidden = false;
 const selected = new URLSearchParams(location.search).get('project');
 show(Math.max(0, slides.findIndex(slide => slide.dataset.project === selected)));
 controls.firstElementChild.onclick = () => show(current-1,-1);
-controls.querySelector('[aria-label="Next project"]').onclick = () => show(current+1,1);
+controls.querySelectorAll('button')[2].onclick = () => show(current+1,1);
 gallery.onkeydown = e => {
   const delta = {ArrowLeft:-1,ArrowRight:1}[e.key];
   if (!delta || e.altKey || e.ctrlKey || e.metaKey) return;
   e.preventDefault();
-  show(current+delta,delta);
+  show(current+(document.dir==="rtl"?-delta:delta),delta);
 };
 let start;
 track.ontouchstart = e => start = e.touches.length === 1 ? e.touches[0] : null;
@@ -56,7 +56,7 @@ track.ontouchend = e => {
   if (!start) return;
   const end = e.changedTouches[0];
   const dx = start.clientX - end.clientX;
-  if (Math.abs(dx)>45 && Math.abs(dx)>1.5*Math.abs(start.clientY-end.clientY)) show(current+Math.sign(dx),Math.sign(dx));
+  if (Math.abs(dx)>45 && Math.abs(dx)>1.5*Math.abs(start.clientY-end.clientY)) show(current+(document.dir==="rtl"?-1:1)*Math.sign(dx),Math.sign(dx));
   start = null;
 };
 window.addEventListener('hashchange',()=> {
@@ -100,7 +100,8 @@ const siteHeader = document.querySelector('header');
 function positionServices() {
   const headerBottom = getComputedStyle(siteHeader).position === 'sticky' ? siteHeader.offsetHeight : 0;
   const tallest = Math.max(...serviceCards.map(card => card.offsetHeight));
-  const top = Math.min(headerBottom + 10, window.innerHeight - tallest - 36);
+  document.documentElement.style.setProperty('--header-space', headerBottom + 10 + 'px');
+  const top = Math.min(headerBottom + 8, window.innerHeight - tallest - 36);
   serviceList.style.setProperty('--stack-top', top + 'px');
 }
 const serviceResize = new ResizeObserver(positionServices);
@@ -130,17 +131,17 @@ brief.addEventListener('input', saveBrief);
 brief.addEventListener('change', saveBrief);
 document.querySelectorAll('.service-item a[href="#contact"]').forEach(link => {
   link.addEventListener('click', () => {
-    brief.elements.type.value = link.closest('.service-item').querySelector('h3').textContent.trim();
+    brief.elements.type.selectedIndex = serviceCards.indexOf(link.closest('.service-item')) + 1;
     saveBrief();
   });
 });
 brief.addEventListener('submit', event => {
   event.preventDefault();
   const data = new FormData(brief);
-  const body = ['Hi Mohammad,', data.get('idea').trim(), '',
-    'Project: ' + data.get('type'),
-    'Budget: ' + (data.get('budget') || 'Open'),
-    'Timeline: ' + (data.get('timeline') || 'Flexible'),
+  const body = [tr('Hi Mohammad,'), data.get('idea').trim(), '',
+    tr('Project: ') + brief.elements.type.selectedOptions[0].textContent,
+    tr('Budget: ') + (data.get('budget') || tr('Open')),
+    tr('Timeline: ') + (data.get('timeline') || tr('Flexible')),
     data.get('client').trim(), data.get('email')].join('\n');
   const text = encodeURIComponent(body);
   if (event.submitter?.value === 'wa') {
@@ -174,49 +175,50 @@ function showContactResult(sent) {
   statusLine.textContent = '';
   send.disabled = false;
   resultDialog.dataset.state = sent ? 'sent' : 'later';
-  resultDialog.querySelector('h2').textContent = sent ? 'Message sent!' : 'Sending temporarily limited';
+  resultDialog.querySelector('h2').textContent = sent ? tr('Message sent!') : tr('Sending temporarily limited');
   resultDialog.querySelector('p').textContent = sent
-    ? 'Thanks for reaching out. I’ve received your message and will reply by email.'
-    : 'You’ve sent too many requests in a short time. You can message me on WhatsApp or try again later.';
+    ? tr('Thanks for reaching out. I’ve received your message and will reply by email.')
+    : tr('You’ve sent too many requests in a short time. You can message me on WhatsApp or try again later.');
   resultDialog.showModal();
 }
 let widget;
 function startVerification() {
   if (send.disabled) return;
   if (!endpoint || !sitekey) {
-    statusLine.textContent = 'The form is temporarily unavailable. Please use WhatsApp.';
+    statusLine.textContent = tr('The form is temporarily unavailable. Please use WhatsApp.');
     return;
   }
   send.disabled = true;
-  statusLine.textContent = 'Verifying your request…';
+  statusLine.textContent = tr('Verifying your request…');
   const fail = message => {
     statusLine.textContent = message;
     send.disabled = false;
   };
-  const retry = () => fail('Verification failed. Try again or use WhatsApp.');
+  const retry = () => fail(tr('Verification failed. Try again or use WhatsApp.'));
   const render = () => {
     if (widget !== undefined) turnstile.remove(widget);
     widget = turnstile.render('#verify', {
-      sitekey, action: 'contact', size: 'flexible', retry: 'never',
+      sitekey, language:document.documentElement.lang, action: 'contact', size: 'flexible', retry: 'never',
       'error-callback': retry, 'expired-callback': retry, 'timeout-callback': retry,
       callback: async token => {
-        if (!brief.reportValidity()) return fail('Check the required fields and try again.');
+        if (!brief.reportValidity()) return fail(tr('Check the required fields and try again.'));
         const fields = Object.fromEntries(new FormData(brief));
         delete fields['cf-turnstile-response'];
-        statusLine.textContent = 'Submitting…';
+        statusLine.textContent = tr('Submitting…');
         try {
           const res = await fetch(endpoint + '/contact', {
             method: 'POST', headers: {'Content-Type':'application/json'},
             body: JSON.stringify({...fields,token}), signal: AbortSignal.timeout(15000)
           });
           if (res.status === 429) return showContactResult(false);
-          if (!res.ok || !(await res.json()).ok) return retry();
+          if (res.status === 403) return retry();
+          if (!res.ok || !(await res.json()).ok) return fail(tr('Your request could not be sent. Try again later or use WhatsApp.'));
           if (draftNames.every(name => brief.elements.namedItem(name).value === fields[name])) {
             brief.reset();
             try { sessionStorage.removeItem(draftKey); } catch { /* Storage disabled */ }
           }
           showContactResult(true);
-        } catch { retry(); }
+        } catch { fail(tr('Your request could not be sent. Try again later or use WhatsApp.')); }
         finally { turnstile.remove(widget); widget = undefined; }
       }
     });
@@ -228,3 +230,33 @@ function startVerification() {
   script.onerror = retry;
   document.head.append(script);
 }
+
+const navLinks = [...siteHeader.querySelectorAll('a[href^="#"]')];
+const sections = [...document.querySelectorAll('main > section[id]')];
+let framePending = false;
+function highlightSection() {
+  framePending = false;
+  const marker = Math.max(0,siteHeader.getBoundingClientRect().bottom) + innerHeight * .18;
+  let section = sections[0];
+  for (const candidate of sections) {
+    if (candidate.getBoundingClientRect().top <= marker) section = candidate;
+  }
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight-2) section=sections.at(-1);
+  const target = section.id === 'why' ? 'hero-section' : section.id;
+  navLinks.forEach(a=>{
+    if(a.hash === '#'+target) a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  });
+}
+function queueHighlight() {
+  if(!framePending) {framePending=true;requestAnimationFrame(highlightSection);}
+}
+for(const event of ['scroll','resize','load','pageshow','hashchange']) window.addEventListener(event,queueHighlight,{passive:true});
+new ResizeObserver(queueHighlight).observe(document.querySelector('main'));
+document.addEventListener('languagechange',()=>{
+  for(const [en,ar] of Object.entries(messages)) {
+    if (statusLine.textContent===en || statusLine.textContent===ar) {statusLine.textContent=tr(en);break;}
+  }
+  schedule(); positionServices(); updatePath(); queueHighlight();
+});
+highlightSection();

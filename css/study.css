@@ -20,3 +20,11 @@ li:before{content:counter(item,decimal-leading-zero);color:var(--accent);font-we
 .more{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media(max-width:800px){.intro,.story{grid-template-columns:1fr;gap:20px}nav .brand{font-size:16px}nav .brand img{width:32px}}
 @media(max-width:450px){nav .brand img{display:none!important}nav .brand{font-size:14px}nav a{font-size:14px}nav{gap:6px}}
+nav .brand{margin-right:0;margin-inline-end:auto}
+@media(max-width:560px){
+ header nav{width:94%;gap:5px;padding:6px 0;min-height:58px}
+ header nav .brand{font-size:14px}
+ header nav>a:not(.brand){font-size:14px}
+ nav .brand img{display:none!important}
+}
+@media(max-width:380px){header nav .brand span{max-width:78px}}

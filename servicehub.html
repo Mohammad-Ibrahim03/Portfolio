@@ -4,26 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ServiceHub case study | Mohammad Ibrahim</title>
-  <meta name="description" content="I worked on vendor profiles, booking history and searchable payment records.">
+  <meta name="description" content="I worked on provider profiles, booking history and payment records that customers can search by date.">
   <link rel="icon" href="img/mi-dark.svg">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('portfolioTheme') || 'dark'; } catch {}</script>
-  <link rel="stylesheet" href="css/style.css?v=reveal1">
-  <link rel="stylesheet" href="css/study.css">
-  <script defer src="theme.js?v=reveal1"></script>
+  <link rel="stylesheet" href="css/style.css?v=ar20261231b">
+  <link rel="stylesheet" href="css/study.css?v=ar20261231b">
+  <script defer src="translations.js?v=ar20261231b"></script>
+  <script defer src="theme.js?v=ar20261231b"></script>
 </head>
 <body>
   <header><nav>
     <a class="brand" href="index.html"><img class="mark-dark" src="img/mi-dark.svg" alt=""><img class="mark-light" src="img/mi-light.svg" alt=""><span>Mohammad <strong>Ibrahim</strong></span></a>
     <a href="index.html?project=servicehub#projects">← Portfolio</a>
-    <button id="theme" aria-label="Switch theme">☀</button>
+    <button type="button" id="language" lang="ar" aria-label="العربية">العربية</button>
+        <button id="theme" aria-label="Switch theme">☀</button>
   </nav></header>
   <main>
     <section class="intro">
       <div>
         <span class="sub-title">CASE STUDY &nbsp; 04 / 05</span>
         <h1>ServiceHub</h1>
-        <h2>What happened after the booking?</h2>
-        <p><strong>Full-stack developer · Accounts &amp; vendor profiles</strong></p>
+        <h2>Finding a past booking or payment</h2>
+        <p><strong>Provider profiles and account history</strong></p>
         <p>Laravel · PHP · SQL · Web Application</p>
         <a class="btn dark-btn" href="#role">My contribution ↓</a>
       </div>
@@ -31,17 +33,17 @@
     </section>
     <section class="story">
       <h2>The problem</h2>
-      <div><p>A customer deciding whom to hire needs to see the provider’s work and reviews. After the visit, that same customer may need to check the latest booking or find a payment from months ago. A public profile and a personal history serve different purposes.</p><p>We separated the information a prospective customer needs from the records an account holder needs. A booking describes the service request. Payment history answers a different question about the transaction.</p></div>
+      <div><p>Before booking a repair, customers want to see the technician’s work and reviews. Later, they may need to check what they booked or paid.</p><p>A customer may remember the date of the visit but have no booking number to hand.</p></div>
     </section>
     <section class="story">
       <h2>How we solved it</h2>
-      <div><p>The team connected service discovery, scheduling and administrative review. Provider pages show work and reviews. Account tabs put booking details and payments within reach of the signed-in user.</p><aside><h3>Looking up a previous payment</h3><p>A customer remembers the provider and approximate date. They open account history, choose the relevant tab and narrow the results by search and date. The detail view lets them inspect the matching record without starting a new booking.</p></aside></div>
+      <div><p>We put examples and reviews on provider profiles. The customer’s own bookings and payments appear in separate tabs inside their account.</p><aside><h3>Checking a payment from last month</h3><p>The customer opens payment history, narrows the date range and opens the matching entry to review the details.</p></aside></div>
     </section>
     <section id="role" class="story">
       <h2>My contribution</h2>
-      <div><ol><li>I contributed to the landing, login and registration pages, including password feedback and profile navigation.</li>
-        <li>I worked on vendor profiles, portfolio details, reviews and wallet views. I also updated how visitors see another provider’s profile.</li>
-        <li>I implemented account history changes across Laravel and Blade, including recent bookings, payment history, search and date filtering. I also contributed vendor workspace tests.</li></ol>
+      <div><ol><li>I contributed to the home page and account screens, including guidance on missing password requirements during registration.</li>
+        <li>I worked on provider profiles, examples of completed work, reviews and the distinction between a visitor’s view and the owner’s tools.</li>
+        <li>I added recent booking and payment details, search and date filters, and contributed tests for the provider workspace.</li></ol>
         <h3>See the code</h3>
         <a class="source" href="https://github.com/Leen-Alkhateeb/ServiceHub/commit/7462e566ea9934bfe5f65d4b29731074a0017842" target="_blank" rel="noopener">Account history and profiles ↗</a>
         <a class="source" href="https://github.com/Leen-Alkhateeb/ServiceHub/commit/201a9561e04c168e04aaff3bfce36ecd5c5de189" target="_blank" rel="noopener">Provider and account screens ↗</a>
@@ -49,7 +51,7 @@
         <a class="source" href="https://github.com/Leen-Alkhateeb/ServiceHub" target="_blank" rel="noopener">Project repository ↗</a>
       </div>
     </section>
-    <section class="story"><h2>The result</h2><p>A visitor can evaluate a provider from a public profile. An account holder can return later to find a specific booking or payment using the details they remember.</p></section>
+    <section class="story"><h2>The result</h2><p>Customers can evaluate a provider before booking and look up their own transactions later, even if they only remember an approximate date.</p></section>
     <section class="more"><a class="btn dark-btn" href="index.html#contact">Discuss your project ↗</a><a href="lancehub.html">Next case study · LanceHub →</a></section>
   </main>
 </body>

@@ -9,9 +9,10 @@
     <script>
       try { document.documentElement.dataset.theme = localStorage.getItem('portfolioTheme') || 'dark'; } catch {}
     </script>
-    <script src="theme.js?v=notice4" defer></script>
-    <script src="portfolio.js?v=notice4" defer></script>
-    <link rel="stylesheet" href="css/style.css?v=dialog5" />
+    <script defer src="translations.js?v=ar20261231b"></script>
+    <script defer src="theme.js?v=ar20261231b"></script>
+    <script src="portfolio.js?v=ar20261231b" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=ar20261231b" />
   </head>
   <body>
     <header id="header" class="col-md-12">
@@ -29,6 +30,7 @@
             <li class="scale"><a href="#projects">Portfolio</a></li>
             <li class="scale"><a href="#process">How I Work</a></li>
             <li><a href="#reviews">About Me</a></li>
+            <li><a href="#faq">FAQ</a></li>
           </ul>
         </div>
         <div id="call-div">
@@ -36,6 +38,7 @@
             <span class="btn">Let’s Talk</span>
           </a>
         </div>
+        <button type="button" id="language" lang="ar" aria-label="العربية">العربية</button>
         <button id="theme" aria-label="Switch to light mode">☀</button>
       </nav>
     </header>
@@ -49,7 +52,7 @@
           <h1 id="my-name">Mohammad Haitham Ibrahim</h1>
           <h2>Full-Stack Web Developer &amp; Software Engineer</h2>
           
-          <p class="promise">I understand your business before I write your code.</p>
+          <p class="promise">I understand your business before I build your software.</p>
           <p>Tell me what your customers or team need to do. I’ll help you decide what to build first, develop it, and put working features in your hands for feedback before launch.</p>
           <div id="marketing-myself">
             <a href="#contact"><span class="btn dark-btn">Discuss Your Project ↗</span></a>
@@ -201,7 +204,7 @@
                 <h3>Ramza — Creative Marketplace</h3>
                 <p class="project-stack">Laravel · MariaDB · Blade · REST API · Postman</p>
                 <p><strong>Challenge</strong> How can a client compare creative talent in Jordan before hiring?</p>
-              <p><strong>My role</strong> I coordinated requirements and connected admin tables to the marketplace API.</p>
+              <p><strong>My role</strong> I coordinated requirements and connected the admin screens to marketplace records so staff can review and update them.</p>
                 <div class="project-links"><a class="project-link" href="ramza.html">Read the Ramza case study →</a></div>
               </div>
             </article>
@@ -214,8 +217,8 @@
               <span class="project-eyebrow">TEAM E-COMMERCE PROJECT · FRONTEND / MVC</span>
               <h3>Nabat — Plant E-commerce</h3>
               <p class="project-stack">HTML · CSS · JavaScript · PHP MVC</p>
-              <p><strong>Challenge</strong> How can first-time visitors explore a plant store and find their way back?</p>
-              <p><strong>My role</strong> I built the storefront, login and registration views and integrated them into the PHP application.</p>
+              <p><strong>Challenge</strong> How can visitors explore the store and easily sign back in?</p>
+              <p><strong>My role</strong> I built the storefront and account screens and integrated them into the team’s application.</p>
                 <div class="project-links"><a class="project-link" href="nabat.html">Read the Nabat case study →</a></div>
               </div>
             </article>
@@ -228,7 +231,7 @@
               <span class="project-eyebrow">TEAM PROJECT · PRODUCT OWNER / SYSTEM ANALYSIS</span>
               <h3>Evolvia — Teacher Workspace</h3>
               <p class="project-stack">HTML · CSS · JavaScript · LocalStorage</p>
-              <p><strong>Challenge</strong> How can a teacher follow a class without switching between separate records?</p>
+              <p><strong>Challenge</strong> How can a teacher tell who handed in an assignment and who needs a reminder?</p>
               <p><strong>My role</strong> I mapped the teacher workflow and built homework, exam and marks interfaces.</p>
                 <div class="project-links"><a class="project-link" href="evolvia.html">Read the Evolvia case study →</a></div>
               </div>
@@ -242,8 +245,8 @@
               <span class="project-eyebrow">TEAM PROJECT · FULL-STACK</span>
               <h3>ServiceHub — Home Maintenance</h3>
               <p class="project-stack">Laravel · PHP · SQL · Web Application</p>
-              <p><strong>Challenge</strong> How do you coordinate repair requests with technician schedules?</p>
-              <p><strong>My role</strong> I worked on vendor profiles, booking history and searchable payment records.</p>
+              <p><strong>Challenge</strong> How can customers check a provider’s work and find a previous booking or payment?</p>
+              <p><strong>My role</strong> I worked on provider profiles, booking history and payment records that customers can search by date.</p>
                 <div class="project-links"><a class="project-link" href="servicehub.html">Read the ServiceHub case study →</a></div>
               </div>
             </article>
@@ -256,8 +259,8 @@
               <span class="project-eyebrow">TEAM PROJECT · FULL-STACK</span>
               <h3>LanceHub — Freelance Academy</h3>
               <p class="project-stack">React · Laravel · Vite · SQL</p>
-              <p><strong>Challenge</strong> How can staff manage courses and keep track of who joined?</p>
-              <p><strong>My role</strong> I developed course moderation, enrollment reporting and assessment workflows in React and Laravel.</p>
+              <p><strong>Challenge</strong> How can staff follow a learner’s progress after enrollment?</p>
+              <p><strong>My role</strong> I worked on course management, enrollment reporting, assignment submissions and grading.</p>
                 <div class="project-links"><a class="project-link" href="lancehub.html">Read the LanceHub case study →</a></div>
               </div>
             </article>
@@ -327,7 +330,7 @@
           <div class="skills-evidence-grid">
             <div class="review-card"><h3 class="client-name">Education</h3><p class="review-text">Bachelor of Computer Science · The Hashemite University · July 2025</p></div>
             <div class="review-card"><h3 class="client-name">Full-Stack Training</h3><p class="review-text">Orange Coding Academy · PHP, Laravel, React, SQL and team web projects.</p></div>
-            <div class="review-card"><h3 class="client-name">API Development</h3><p class="review-text">REST, JSON, Postman and database integration · Ramza admin API work.</p></div>
+            <div class="review-card"><h3 class="client-name">Connecting systems</h3><p class="review-text">On Ramza, I connected staff screens to marketplace records and documented how they exchange data.</p></div>
             <div class="review-card"><h3 class="client-name">Product Planning</h3><p class="review-text">As product owner on Evolvia, I helped turn teachers’ day-to-day tasks into requirements for our development team.</p></div>
           </div>
         </div>
@@ -357,7 +360,7 @@
             <h3>Tell me about your project</h3>
             <label>Your name<input required name="client" autocomplete="name" maxlength="70"></label>
             <label>Email<input required name="email" type="email" autocomplete="email" maxlength="100"></label>
-            <label class="wide">Project type<select name="type"><option>Help me define my idea</option><option>Frontend Development</option><option>Backend Development</option><option>Full-Stack Web Applications</option><option>Software Engineering</option><option>Something else</option></select></label>
+            <label class="wide">Project type<select name="type"><option value="Help me define my idea">Help me define my idea</option><option value="Frontend Development">Frontend Development</option><option value="Backend Development">Backend Development</option><option value="Full-Stack Web Applications">Full-Stack Web Applications</option><option value="Software Engineering">Software Engineering</option><option value="Something else">Something else</option></select></label>
             <label>Budget (optional)<input name="budget" maxlength="40" placeholder="Amount and currency"></label>
             <label>Timeline (optional)<input name="timeline" maxlength="50" placeholder="Target date"></label>
             <label class="wide">What would you like to change or build?<textarea required rows="4" name="idea" maxlength="700"></textarea></label>

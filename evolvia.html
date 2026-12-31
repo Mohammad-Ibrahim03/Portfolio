@@ -7,23 +7,25 @@
   <meta name="description" content="I mapped the teacher workflow and built homework, exam and marks interfaces.">
   <link rel="icon" href="img/mi-dark.svg">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('portfolioTheme') || 'dark'; } catch {}</script>
-  <link rel="stylesheet" href="css/style.css?v=reveal1">
-  <link rel="stylesheet" href="css/study.css">
-  <script defer src="theme.js?v=reveal1"></script>
+  <link rel="stylesheet" href="css/style.css?v=ar20261231b">
+  <link rel="stylesheet" href="css/study.css?v=ar20261231b">
+  <script defer src="translations.js?v=ar20261231b"></script>
+  <script defer src="theme.js?v=ar20261231b"></script>
 </head>
 <body>
   <header><nav>
     <a class="brand" href="index.html"><img class="mark-dark" src="img/mi-dark.svg" alt=""><img class="mark-light" src="img/mi-light.svg" alt=""><span>Mohammad <strong>Ibrahim</strong></span></a>
     <a href="index.html?project=evolvia#projects">← Portfolio</a>
-    <button id="theme" aria-label="Switch theme">☀</button>
+    <button type="button" id="language" lang="ar" aria-label="العربية">العربية</button>
+        <button id="theme" aria-label="Switch theme">☀</button>
   </nav></header>
   <main>
     <section class="intro">
       <div>
         <span class="sub-title">CASE STUDY &nbsp; 03 / 05</span>
         <h1>Evolvia</h1>
-        <h2>Who still owes homework?</h2>
-        <p><strong>Product owner · Systems analysis · Frontend</strong></p>
+        <h2>Which students still need a reminder?</h2>
+        <p><strong>Product owner · Teacher tools</strong></p>
         <p>HTML · CSS · JavaScript · LocalStorage</p>
         <a class="btn dark-btn" href="#role">My contribution ↓</a>
       </div>
@@ -31,24 +33,24 @@
     </section>
     <section class="story">
       <h2>The problem</h2>
-      <div><p>A teacher may know that 18 students submitted a task and still need to know which students to follow up with. A total alone cannot answer that question. Exam results introduce a second problem because a score and a submission status mean different things.</p><p>We started with the class roster. A submission belongs to one student and one homework task. An exam mark belongs to a student and an exam. Keeping these relationships separate makes it possible to show missing work without treating it as a zero.</p></div>
+      <div><p>A submission count tells a teacher how many students finished an assignment. It does not say whom to remind.</p><p>The teacher also needs to distinguish a missing assignment from a low exam mark.</p></div>
     </section>
     <section class="story">
       <h2>How we solved it</h2>
-      <div><p>We built a teacher workspace with class records, homework, exams and marks. The teacher selects a class and an activity, then records status or scores for the relevant students.</p><aside><h3>Finding missing submissions</h3><p>Start with everyone in the selected class. Match each student to the chosen homework task. A student without a submitted status stays in the follow-up group. A change for one assignment should leave the others untouched.</p></aside></div>
+      <div><p>We organised the work by class and activity. Teachers can record homework submissions separately from exam marks and review each student’s status.</p><aside><h3>Following up on one assignment</h3><p>The teacher selects a class and a homework task, then filters the student list by submission status. When a student hands in the work, the teacher updates that entry.</p></aside></div>
     </section>
     <section id="role" class="story">
       <h2>My contribution</h2>
-      <div><ol><li>As product owner, I helped set priorities and coordinate the team around the tasks teachers perform each day.</li>
-        <li>I mapped relationships between classes, students and assessments, then implemented homework, submission status, exam and marks screens in JavaScript.</li>
-        <li>I used browser storage to retain records between visits and built the interactions for updating individual student records.</li></ol>
+      <div><ol><li>As product owner, I helped the team prioritise the tasks teachers repeat during the school week.</li>
+        <li>I mapped how students, classes and assessments relate, then built the homework, exam and marks screens.</li>
+        <li>I added controls to update individual records and save them in the teacher’s browser.</li></ol>
         <h3>See the code</h3>
         <a class="source" href="https://github.com/remamahmoud66/team5/commit/fc3a9e9b24583570bd77dfc10254b75f2653e04a" target="_blank" rel="noopener">Homework, exams and marks ↗</a>
         <a class="source" href="https://github.com/remamahmoud66/team5/commit/65aa6a65b5d8c65ed02ea16d14c294c1c2b2c683" target="_blank" rel="noopener">Assessment interface changes ↗</a>
         <a class="source" href="https://github.com/remamahmoud66/team5" target="_blank" rel="noopener">Project repository ↗</a>
       </div>
     </section>
-    <section class="story"><h2>The result</h2><p>Teachers can review work by student and activity. This is a browser-based prototype. LocalStorage keeps data in the same browser profile, so it does not provide shared school records across devices.</p></section>
+    <section class="story"><h2>The result</h2><p>Teachers can identify missing work by class and assignment. This prototype stores records in one browser and does not synchronise them across devices.</p></section>
     <section class="more"><a class="btn dark-btn" href="index.html#contact">Discuss your project ↗</a><a href="servicehub.html">Next case study · ServiceHub →</a></section>
   </main>
 </body>
