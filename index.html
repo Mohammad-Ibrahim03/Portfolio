@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-  <head>
+  <head><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com https://mi-events.mi-portfolio-03.workers.dev https://portfolio-inquiries.mi-portfolio-03.workers.dev">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="img/mi-dark.svg" />
@@ -9,11 +9,11 @@
     <script>
       try { document.documentElement.dataset.theme = localStorage.getItem('portfolioTheme') || 'dark'; } catch {}
     </script>
-    <script defer src="translations.js?v=ar20261231c"></script>
+    <script defer src="translations.js?v=4.1"></script>
     <script defer src="theme.js?v=ar20261231b"></script>
-    <script src="portfolio.js?v=ar20261231b" defer></script>
+    <script src="portfolio.js?v=4.1" defer></script>
     <link rel="stylesheet" href="css/style.css?v=ar20261231c" />
-    <script defer src="mi-consent.js?v=3.0"></script>
+    <script defer src="mi-consent.js?v=4.1"></script>
   </head>
   <body>
     <header id="header" class="col-md-12">
@@ -365,9 +365,9 @@
             <label>Budget (optional)<input name="budget" maxlength="40" placeholder="Amount and currency"></label>
             <label>Timeline (optional)<input name="timeline" maxlength="50" placeholder="Target date"></label>
             <label class="wide">What would you like to change or build?<textarea required rows="4" name="idea" maxlength="700"></textarea></label>
-            <small class="wide">Use <strong>Contact Me</strong> to reach me by email, or start a chat on <strong>WhatsApp</strong>.</small>
+            <small class="wide">I use your details to reply and Cloudflare to prevent spam. Leave out sensitive information.<br>A draft is kept in this tab for 30 minutes after your last edit. WhatsApp opens without your form details.<br><a href="privacy.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline">Privacy notice</a> · <button type="button" id="clear-brief" style="font:inherit;text-decoration:underline;border:0;background:transparent">Clear draft</button></small>
             <button class="btn dark-btn" value="email">Contact Me</button>
-            <button class="btn light-btn" value="wa">WhatsApp</button>
+            <button class="btn light-btn" value="wa" formnovalidate>WhatsApp</button>
             <div class="wide" id="verify"></div>
             <p class="wide" role="status" id="feedback"></p>
           </form>

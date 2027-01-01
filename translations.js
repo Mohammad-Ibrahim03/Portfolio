@@ -1,6 +1,6 @@
 // English copy is the lookup key. Arabic is written for the business owner.
 // Only update text nodes and known attributes; never rewrite form values or markup.
-const messages = {
+const messages = {"I use your details to reply and Cloudflare to prevent spam. Leave out sensitive information.":"أستخدم بياناتك للرد عليك، وأستعين بخدمة Cloudflare لمنع الرسائل المزعجة. تجنّب كتابة معلومات حساسة.","A draft is kept in this tab for 30 minutes after your last edit. WhatsApp opens without your form details.":"تُحفظ المسودة في هذا التبويب لمدة ٣٠ دقيقة من آخر تعديل. يفتح واتساب بدون نقل بيانات النموذج.","Clear draft":"مسح المسودة","Privacy notice":"سياسة الخصوصية",
   "Mohammad Ibrahim | Freelance Full-Stack Developer": "محمد إبراهيم | مهندس برمجيات ومطوّر مواقع وتطبيقات",
   "Mohammad": "محمد",
   "Ibrahim": "إبراهيم",

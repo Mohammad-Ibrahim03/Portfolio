@@ -110,16 +110,34 @@ window.addEventListener('resize', positionServices);
 positionServices();
 
 const brief = document.querySelector('#brief');
-const draftKey = 'portfolio:brief:v1';
+const draftKey='portfolio:brief:v2';
+const draftTTL=30*60*1000;
+let deadline=0,draftTimer;
+function forgetDraft(){
+  clearTimeout(draftTimer);deadline=0;
+  try{sessionStorage.removeItem(draftKey);sessionStorage.removeItem('portfolio:brief:v1')}catch{}
+}
+function checkDraft(){
+  if(!deadline)return;
+  clearTimeout(draftTimer);
+  if(Date.now()>=deadline){forgetDraft();return}
+  draftTimer=setTimeout(checkDraft,deadline-Date.now());
+}
+document.addEventListener('visibilitychange',checkDraft);
+window.addEventListener('pageshow',checkDraft);
+document.querySelector('#clear-brief').onclick=()=>{forgetDraft();brief.reset();brief.elements.namedItem('client').focus()};
+try{sessionStorage.removeItem('portfolio:brief:v1')}catch{}
 const draftNames = ['client','email','type','budget','timeline','idea'];
 function saveBrief() {
   try {
     const draft = Object.fromEntries(draftNames.map(name => [name, brief.elements.namedItem(name).value]));
-    sessionStorage.setItem(draftKey, JSON.stringify(draft));
+    deadline=Date.now()+draftTTL;checkDraft();sessionStorage.setItem(draftKey, JSON.stringify({draft,deadline}));
   } catch { /* The form still works when storage is blocked. */ }
 }
 try {
-  const draft = JSON.parse(sessionStorage.getItem(draftKey));
+  const saved=JSON.parse(sessionStorage.getItem(draftKey));
+  if(!Number.isFinite(saved?.deadline)||saved.deadline<=Date.now()||saved.deadline>Date.now()+draftTTL){forgetDraft();throw Error('expired')}
+  deadline=saved.deadline;checkDraft();const draft=saved.draft;
   for (const name of draftNames) {
     const field = brief.elements.namedItem(name);
     if (typeof draft?.[name] !== 'string') continue;
@@ -137,15 +155,15 @@ document.querySelectorAll('.service-item a[href="#contact"]').forEach(link => {
 });
 brief.addEventListener('submit', event => {
   event.preventDefault();
-  const data = new FormData(brief);
-  const body = [tr('Hi Mohammad,'), data.get('idea').trim(), '',
-    tr('Project: ') + brief.elements.type.selectedOptions[0].textContent,
-    tr('Budget: ') + (data.get('budget') || tr('Open')),
-    tr('Timeline: ') + (data.get('timeline') || tr('Flexible')),
-    data.get('client').trim(), data.get('email')].join('\n');
-  const text = encodeURIComponent(body);
+
+
+
+
+
+
+
   if (event.submitter?.value === 'wa') {
-    window.open('https://wa.me/962789788274?text=' + text, '_blank', 'noopener,noreferrer');
+    window.open('https://wa.me/962789788274','_blank','noopener,noreferrer');
   } else {
     startVerification();
   }
@@ -207,7 +225,7 @@ function startVerification() {
         statusLine.textContent = tr('Submitting…');
         try {
           const res = await fetch(endpoint + '/contact', {
-            method: 'POST', headers: {'Content-Type':'application/json'},
+            method: 'POST', credentials:'omit',referrerPolicy:'no-referrer', headers: {'Content-Type':'application/json'},
             body: JSON.stringify({...fields,token}), signal: AbortSignal.timeout(15000)
           });
           if (res.status === 429) return showContactResult(false);
@@ -215,7 +233,7 @@ function startVerification() {
           if (!res.ok || !(await res.json()).ok) return fail(tr('Your request could not be sent. Try again later or use WhatsApp.'));
           if (draftNames.every(name => brief.elements.namedItem(name).value === fields[name])) {
             brief.reset();
-            try { sessionStorage.removeItem(draftKey); } catch { /* Storage disabled */ }
+            forgetDraft();
           }
           showContactResult(true);
         } catch { fail(tr('Your request could not be sent. Try again later or use WhatsApp.')); }
