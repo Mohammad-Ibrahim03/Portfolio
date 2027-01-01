@@ -384,3 +384,10 @@ header nav{min-height:72px;height:auto}
 }
 @media(max-width:340px){#logo-div .brand span{white-space:normal;max-width:74px}}
 @media(max-height:450px){:root{scroll-padding-top:8px}}
+
+#brief textarea{resize:none;overflow-y:auto}
+#brief .brief-actions{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:4px}
+#brief .brief-actions :is(a,button){display:inline-flex;align-items:center;gap:6px;min-height:44px;background:none;border:0;padding:0;line-height:1.4;font-family:inherit;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;border-radius:6px}
+#brief .brief-actions button{color:var(--muted)}
+#brief .brief-actions :is(a,button):hover{color:var(--ink);box-shadow:none}
+#brief .brief-actions :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
